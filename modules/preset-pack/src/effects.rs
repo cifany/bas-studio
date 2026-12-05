@@ -733,17 +733,24 @@ fn enter(ctx: &mut Ctx, variant: u8) -> Result<()> {
             ctx.animate(&id, &keys)?;
         }
         9 => {
-            ctx.prepare_selected(bx, by, bz, 0.0, size)?;
+            ctx.prepare_selected(bx, by, bz - 120.0 * i, 0.0, size * 0.55)?;
             let id = ctx.id.clone();
-            ctx.set_def(&id, "rotateY", Value::Number(92.0))?;
             ctx.animate(
                 &id,
                 &[
-                    Key::at(0.0).xy(bx, by).rz(bz).alpha(0.0),
-                    Key::at(dur).xy(bx, by).rz(bz).alpha(ba),
+                    Key::at(0.0)
+                        .xy(bx, by)
+                        .rz(bz - 120.0 * i)
+                        .alpha(0.0)
+                        .font(size * 0.55),
+                    Key::at(dur * 0.72)
+                        .xy(bx, by)
+                        .rz(bz)
+                        .alpha(ba)
+                        .font(size),
+                    Key::at(dur).xy(bx, by).rz(bz).alpha(ba).font(size),
                 ],
             )?;
-            ctx.set_def(&id, "rotateY", Value::Number(0.0))?;
         }
         10 => {
             ctx.prepare_selected(bx, by, bz, 0.0, size)?;
@@ -1958,7 +1965,7 @@ fn particles(ctx: &mut Ctx, variant: u8) -> Result<()> {
             1 => ("❅", 0xE8F4FF, 2.2, ctx.rand() * 100.0, -8.0 - ctx.rand() * 20.0, ctx.rand_signed() * 2.0, 18.0 + ctx.rand() * 14.0, 4.0),
             2 => ("│", 0xBFD8FF, 1.4, ctx.rand() * 100.0, -8.0, 1.0, 34.0, 0.8),
             3 => ("❀", 0xFFC6DE, 2.4, ctx.rand() * 100.0, -6.0, ctx.rand_signed() * 3.0, 12.0 + ctx.rand() * 8.0, 6.0),
-            4 => ("🍂", 0xD89A5C, 2.6, ctx.rand() * 100.0, -6.0, ctx.rand_signed() * 4.0, 10.0 + ctx.rand() * 8.0, 8.0),
+            4 => ("❁", 0xD89A5C, 2.6, ctx.rand() * 100.0, -6.0, ctx.rand_signed() * 4.0, 10.0 + ctx.rand() * 8.0, 8.0),
             5 => ("○", 0xBFE8FF, 2.2, ctx.rand() * 100.0, 108.0, ctx.rand_signed() * 2.0, -10.0 - ctx.rand() * 8.0, 3.0),
             6 => ("▪", rainbow(u), 2.0, ctx.rand() * 100.0, -6.0, ctx.rand_signed() * 4.0, 14.0 + ctx.rand() * 10.0, 5.0),
             7 => ("·", 0x9A9A9A, 1.8, ctx.rand() * 100.0, 108.0, ctx.rand_signed() * 2.0, -8.0 - ctx.rand() * 6.0, 2.0),
