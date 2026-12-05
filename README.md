@@ -1,4 +1,4 @@
-# BAS 在线工作台 · 交付包
+# BAS Studio · BAS 弹幕可视化工作台
 
 这是本次用 **GPUI Kit 0.12.0** 构建的 `bas-workbench` 原生 GUI，以及它依赖的 Rust BAS 引擎、Python 本地助手和浏览器登录态适配。
 
