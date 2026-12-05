@@ -75,9 +75,13 @@ cp -a "$ROOT_DIR/gui/assets/." "$STAGE_DIR/opt/bas-workbench/gui/assets/"
 install -Dm755 /dev/stdin "$STAGE_DIR/usr/bin/bas-workbench" <<'LAUNCHER'
 #!/bin/sh
 export BAS_ROOT=/opt/bas-workbench
+if command -v python3 >/dev/null 2>&1; then
+    (cd "$BAS_ROOT" && python3 run.py start >/dev/null 2>&1 &) || true
+fi
 exec /opt/bas-workbench/gui/bas-workbench "$@"
 LAUNCHER
 chmod 755 "$STAGE_DIR/usr/bin/bas-workbench"
+install -Dm755 "$ROOT_DIR/packaging/postinst" "$STAGE_DIR/DEBIAN/postinst"
 
 install -Dm644 "$ROOT_DIR/packaging/bas-workbench.desktop" "$STAGE_DIR/usr/share/applications/bas-workbench.desktop"
 install -Dm644 "$ROOT_DIR/packaging/bas-workbench.svg" "$STAGE_DIR/usr/share/icons/hicolor/scalable/apps/bas-workbench.svg"

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+# Runtime state (helper token/log, exported screenshots) must be writable by
+# the desktop user even though the application itself is root-owned in /opt.
+install -d -m 1777 /opt/bas-workbench/var
+install -d -m 0777 /opt/bas-workbench/var/log
+install -d -m 0777 /opt/bas-workbench/var/shots
+exit 0
