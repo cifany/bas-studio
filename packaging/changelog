@@ -1,0 +1,7 @@
+bas-workbench (0.2.0) stable; urgency=medium
+
+  * Add 16 independent preset modules with 240 named presets.
+  * Ship module host compatibility with the existing bas-module/1 panel.
+  * Add Debian installer with desktop entry and icons.
+
+ -- cifany <210111023+cifany@users.noreply.github.com>  Sun, 06 Dec 2026 03:30:00 +0800

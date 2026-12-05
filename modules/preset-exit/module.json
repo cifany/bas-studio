@@ -1,0 +1,146 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-exit",
+  "name": "退场动画",
+  "version": "1.0.0",
+  "description": "淡出、四向飞出、缩小、旋转、螺旋、闪烁、逐字散开与坠落等退场。",
+  "executable": "target/release/preset-exit",
+  "panel": {
+    "title": "退场动画",
+    "subtitle": "15 个命名预设 · 通过 bas-module/1 模块接口加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "淡出",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "左飞",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "右飞",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "上飞",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "下飞",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "缩小",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "旋转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "螺旋",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "闪烁",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "逐字淡出",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "逐字飞散",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "破碎",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "坠落",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "升腾",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "随机退场",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

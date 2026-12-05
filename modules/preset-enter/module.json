@@ -1,0 +1,146 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-enter",
+  "name": "入场动画",
+  "version": "1.0.0",
+  "description": "逐字、滑入、弹入、旋转、螺旋、翻转与星光等入场方式；替换选中对象的动画链。",
+  "executable": "target/release/preset-enter",
+  "panel": {
+    "title": "入场动画",
+    "subtitle": "15 个命名预设 · 通过 bas-module/1 模块接口加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "淡入",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "左侧滑入",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "右侧滑入",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "顶部落入",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "底部升起",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "中心弹入",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "旋转入场",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "螺旋入场",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "翻转入场",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "闪烁入场",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "逐字淡入",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "逐字滑入",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "逐字弹跳",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "星光入场",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "随机入场",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

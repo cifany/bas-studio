@@ -1,0 +1,16 @@
+Package: bas-workbench
+Version: @VERSION@
+Section: graphics
+Priority: optional
+Architecture: @ARCH@
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: cifany <210111023+cifany@users.noreply.github.com>
+Homepage: https://github.com/cifany/bas-studio
+Depends: libc6 (>= 2.39), libcairo2, libpango-1.0-0, libpangocairo-1.0-0, libfontconfig1, libfreetype6, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libwayland-client0, libvulkan1, fonts-noto-cjk, python3
+Recommends: xdg-utils, firefox-esr | firefox | chromium
+Description: BAS visual danmaku workbench with 240 named preset modules
+ A native GPUI workbench for Bilibili advanced danmaku (mode=9): visual
+ editing, Cairo/Pango preview, timeline, PNG export, local helper login and
+ publishing. Ships 240 named presets across 16 independent bas-module/1
+ process modules (entrance, loop, exit, orbit, flight, trail, spring, text
+ layouts, outline, halo, spark, particles, ripple and transitions).

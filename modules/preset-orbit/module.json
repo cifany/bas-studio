@@ -1,0 +1,146 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-orbit",
+  "name": "环绕轨道",
+  "version": "1.0.0",
+  "description": "圆周、椭圆、螺旋、8 字、利萨如、玫瑰与摆锤等环绕路径。",
+  "executable": "target/release/preset-orbit",
+  "panel": {
+    "title": "环绕轨道",
+    "subtitle": "15 个命名预设 · 通过 bas-module/1 模块接口加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "圆周",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "椭圆",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "螺旋",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "8 字",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "利萨如",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "玫瑰",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "摆锤",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "双环",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "卫星",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "行星",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "陀螺",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "扩散环",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "偏心",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "斜轨道",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "随机轨道",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

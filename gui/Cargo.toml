@@ -1,0 +1,19 @@
+[package]
+name = "bas-workbench"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[dependencies]
+gpui-kit = "=0.12.0"
+bas-engine = { path = "../rust" }
+image = { version = "0.25", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

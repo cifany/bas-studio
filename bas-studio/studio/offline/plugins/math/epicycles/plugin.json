@@ -1,0 +1,8 @@
+{"schema":1,"id":"epicycles","name":"傅里叶本轮","category":"math","version":"1.0.0","engine":{"min":"1.0.0","maxExclusive":"2.0.0"},"entry":"entry.js","fields":[
+  {"key":"shape","label":"轮廓","type":"select","default":"heart","options":[["heart","心形"],["star","星形"],["butterfly","蝴蝶"],["infinity","无穷"],["square","圆角方形"],["lissajous","利萨如"],["rose","玫瑰"]]},
+  {"key":"terms","label":"本轮数","type":"number","min":1,"max":8,"step":1,"default":6},
+  {"key":"dots","label":"笔迹点数","type":"number","min":4,"max":120,"step":1,"default":48},
+  {"key":"size","label":"最大半径 / %","type":"number","min":6,"max":32,"step":0.1,"default":19},
+  {"key":"duration","label":"时长 / 秒","type":"number","min":1,"max":12,"step":0.1,"default":6},
+  {"key":"color","label":"颜色","type":"color","default":"#ffe098"}
+]}

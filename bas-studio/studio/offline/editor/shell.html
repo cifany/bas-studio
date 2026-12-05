@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<script>@@BOOT@@</script>
+<title>BAS Studio · 字幕弹幕工作台</title><style>@@CSS@@</style></head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+  <div class="brand">BAS Studio <span>字幕弹幕工作台</span></div><div class="hdiv"></div>
+  <div class="chips"><span class="chip"><span class="dot"></span><b id="media-name">未载入视频</b></span><span class="chip"><span class="dot"></span><b id="subtitle-count">未载入字幕</b></span></div>
+  <div class="sp"></div>
+  <div class="segmented" role="group" aria-label="模式"><button id="tab-cues" class="on" type="button" aria-pressed="true">编辑</button><button id="mode-real" type="button" aria-pressed="false">真实预览</button></div><div class="hdiv"></div>
+  <button id="add" class="tonal" type="button" title="在当前时间加字幕"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>加字幕</button>
+  <button id="tab-plugins" class="sm" type="button" aria-haspopup="dialog" title="管理与导入插件">插件 <span id="plugin-count">0</span></button>
+  <label id="open-video" class="file-picker icon" title="载入视频"><input id="video-file" type="file" aria-label="载入视频" accept="video/*,.mp4,.webm,.mkv,.mov,.m4v,.ogv"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></svg></label>
+  <label id="open-subs" class="file-picker icon" title="载入字幕"><input id="subs-file" type="file" aria-label="载入字幕" accept=".srt,.vtt,.ass,.ssa"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14.5h4M13.5 14.5H17M7 9.5h10"/></svg></label>
+  <label id="open-bas" class="file-picker icon" title="载入 BAS"><input id="bas-file" type="file" aria-label="载入 BAS" accept=".bas,.txt" multiple><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></label>
+  <button id="open-project-menu" class="icon" type="button" title="项目" aria-label="项目" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></button>
+  <button id="generate" class="primary" type="button" title="生成脚本"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>生成脚本</button>
+</header>
+
+<main>
+  <section class="stageWrap" aria-label="预览与时间轴">
+    <div class="stage" id="stage" data-mode="edit" data-view="overlay"><div id="canvas"><video id="video" playsinline preload="metadata"></video><svg id="copy-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden>
+        <polyline id="copy-path-hit" class="copy-path-hit"></polyline><polyline id="copy-path-line" class="copy-path-line"></polyline>
+        <g id="copy-marks"></g><circle id="copy-playhead" r="0.95"></circle>
+      </svg><div id="bas-stage" aria-label="字幕预览画布"></div></div></div>
+    <div class="transport"><button type="button" id="play" class="filledIcon" aria-label="播放" title="播放">▶</button><div class="time"><input id="clock" aria-label="视频秒数" title="视频秒数" type="number" min="0" max="86400" step="0.001" value="0"><span id="total" class="quiet"></span></div><input id="seek" aria-label="预览时间轴" type="range" min="0" max="30" step="0.001" value="0"><div class="transportBtns"><button class="sm" id="prev-cue" type="button">上一句</button><button class="sm" id="next-cue" type="button">下一句</button></div></div>
+    <div class="basControls"><div class="segmented" role="group" aria-label="播放画面"><button class="on" type="button" data-view="overlay" aria-pressed="true">叠加</button><button type="button" data-view="video" aria-pressed="false">原视频</button><button type="button" data-view="bas" aria-pressed="false">BAS</button></div>
+      <label for="play-rate">倍速</label><select id="play-rate" aria-label="播放倍速"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <button id="mute" class="icon" type="button" title="静音" aria-label="静音" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="1" title="音量" aria-label="音量">
+      <button id="rewind" class="icon" type="button" aria-label="跳到首帧" title="跳到首帧">↤</button><button id="frame-prev" class="icon" type="button" aria-label="上一帧" title="上一帧">‹</button><button id="frame-next" class="icon" type="button" aria-label="下一帧" title="下一帧">›</button>
+      <input type="color" id="bas-bg" value="#000000" title="BAS 单看背景色" aria-label="BAS 单看背景色"><button id="fullscreen" class="icon" type="button" title="全屏" aria-label="全屏"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <span id="status" class="basInfo" role="status" aria-live="polite">就绪</span></div>
+    <div class="tlWrap"><div class="tl" id="timeline"><div id="ruler"></div><div id="tracks"></div><span id="playhead" class="playhead" aria-hidden="true"></span></div></div>
+  </section>
+  <aside id="pane-cues" aria-label="字幕检查器">
+    <div class="inspHead"><span class="badge" id="cue-pos">字幕</span><span class="cueName" id="cue-name"></span><div class="sp"></div><button type="button" id="copy-toggle" class="sm" hidden>复制特效</button></div>
+    <form id="cue-form">
+      <details class="sec" open><summary>字幕内容</summary><div class="body">
+        <div class="field textarea-field"><label for="cue-text">文字</label><textarea id="cue-text" rows="2" maxlength="16000" placeholder="字幕文字" required></textarea></div>
+        <div class="field"><label for="cue-font">字体</label><select id="cue-font"><option>Noto Sans CJK SC</option><option>LXGW WenKai GB Screen</option><option>Noto Serif CJK SC</option></select></div>
+        <div class="field"><label for="cue-size">字号</label><div class="pair"><input id="cue-size" type="number" min="0.1" max="40" step="0.1" required><span class="u">%</span><label class="check bold" title="加粗"><input id="cue-bold" type="checkbox" aria-label="加粗">B</label></div></div>
+        <div class="field textarea-field"><label for="cue-color">颜色</label><div><div class="swatches" id="swatches"></div><div class="pair colors"><input id="cue-color" type="color" value="#ffffff"><span class="u">#</span><input id="cue-hex" type="text" aria-label="十六进制颜色" maxlength="6" value="ffffff"></div></div></div>
+      </div></details>
+      <details class="sec" open><summary>显示时间</summary><div class="body">
+        <div class="field"><label for="cue-start">开始</label><div class="measure"><input id="cue-start" type="number" min="0" max="86400" step="0.001" required><span class="u">s</span></div></div>
+        <div class="field"><label for="cue-end">结束</label><div class="measure"><input id="cue-end" type="number" min="0.001" max="86400" step="0.001" required><span class="u">s</span></div></div>
+        <div class="field"><label for="cue-duration">时长</label><div class="measure"><input id="cue-duration" type="number" min="0.001" max="86400" step="0.001"><span class="u">s</span></div></div>
+      </div></details>
+      <details class="sec" open><summary>位置</summary><div class="body">
+        <div class="field"><label for="cue-x">X / Y</label><div class="pair"><input id="cue-x" aria-label="横坐标" type="number" min="-100" max="200" step="0.1" required><span class="u">%</span><input id="cue-y" aria-label="纵坐标" type="number" min="-100" max="200" step="0.1" required></div></div>
+        <div class="rowBtns"><button id="cue-center" class="outlinedChip" type="button">水平居中</button><button id="cue-bottom" class="outlinedChip" type="button">放到最底</button><button id="cue-delete" class="danger sm" type="button" hidden>删除这条</button></div>
+      </div></details>
+      <div class="cue-actions"><button id="cue-save" class="tonal sm" type="submit">添加文字</button></div>
+    </form>
+    <details class="sec" id="copy-panel" hidden><summary>复制特效 <output id="copy-state" class="quiet"></output></summary><div class="body">
+      <label id="copy-install" class="file-picker primary sm" hidden><input id="copy-plugin-file" type="file" aria-label="导入字幕特效" accept=".basplugin,.zip">导入字幕特效</label>
+      <button id="copy-activate" class="tonal sm" type="button" hidden>启用字幕特效</button>
+      <output id="copy-install-error" role="alert" hidden></output>
+      <div id="copy-work" hidden>
+        <div class="copy-parameters">
+          <label class="stack">复制数量<input id="copy-count" type="number" min="1" max="24" step="1"></label>
+          <label class="stack">散布 / %<input id="copy-spread" type="number" min="1" max="36" step="0.1"></label>
+          <label class="stack">时长 / 秒<input id="copy-duration" type="number" min="0.5" max="12" step="0.001"></label>
+          <label class="stack">错峰 / 秒<input id="copy-stagger" type="number" min="0" max="0.35" step="0.01"></label>
+        </div>
+        <label class="check"><input id="copy-follow" type="checkbox">跟随原字幕</label>
+        <label class="copy-slider"><span>粘连性</span><input id="copy-adhesion" type="range" min="0" max="100" step="1"><output id="copy-adhesion-value" for="copy-adhesion"></output></label>
+        <div class="rowBtns"><button id="copy-draw" class="outlinedChip" type="button" aria-pressed="false" title="在视频画面按住鼠标画轨迹；Esc 取消">画轨迹</button><button id="copy-reset-path" type="button" class="sm">重置轨迹</button></div>
+        <label class="copy-slider"><span>轨迹时间</span><input id="copy-time" type="range" min="0" max="3000" step="1" value="0"><output id="copy-time-value" for="copy-time"></output></label>
+        <div id="copy-phases" role="group" aria-label="轨迹效果时间点"></div>
+        <div class="rowBtns"><button id="copy-add-phase" class="sm" type="button">＋ 时间点</button></div>
+        <div class="rowBtns copy-actions"><button id="copy-generate" class="primary sm" type="button">生成并预览</button><button id="copy-clear" class="sm danger" type="button" disabled>移除特效</button></div>
+        <details class="copy-library"><summary>我的预设</summary>
+          <div class="copy-library-row"><select id="copy-presets" aria-label="我的复制预设"></select><button id="copy-delete-preset" class="sm danger" type="button" disabled>删除</button></div>
+          <div class="copy-library-row"><input id="copy-preset-name" type="text" maxlength="48" placeholder="新预设名称" aria-label="新预设名称"><button id="copy-save" class="sm tonal" type="button">保存</button></div>
+          <div class="rowBtns"><button id="copy-folder" class="sm" type="button">连接数据目录</button><button id="copy-export" class="sm" type="button">导出</button><label id="copy-import" class="file-picker sm" title="导入预设"><input id="copy-preset-file" type="file" aria-label="导入预设" accept=".json">导入</label></div>
+          <output id="copy-library-state" class="quiet" aria-live="polite"></output>
+        </details>
+      </div>
+    </div></details>
+    <details class="sec" id="cue-list-panel" hidden><summary>字幕列表</summary><div id="cue-list" class="body entry-list"></div></details>
+  </aside>
+  <section id="pane-output" class="out" aria-label="输出"><div class="outHead"><b>输出</b><span id="segment-summary" class="meta">未生成</span><label class="tierControl">预算 <select id="tier" aria-label="BAS 单条预算档位"><option value="modern">现代 · 512 / 108KB</option><option value="safe">保守 · 384 / 100KB</option><option value="legacy">兼容 · 24 / 7.2KB</option></select></label><div class="sp"></div><button id="show-source" class="sm" type="button" disabled>查看脚本</button><button id="copy-bas" class="sm" type="button" disabled>复制本段</button><button id="export-bas" class="sm" type="button" disabled>下载 .bas</button><button id="open-export-menu" class="tonal sm" type="button">导出项目</button><button id="send-open" class="primary sm" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10 3 21"/><path d="M21 3 13 21l-3-7-7-3 18-8z"/></svg>一键发送</button></div>
+    <ol id="segment-list" class="outBody"></ol><details id="recorded-effects" hidden><summary>项目插件记录</summary><div id="runs-list"></div></details>
+  </section>
+</main>
+<dialog id="pane-plugins" class="sheet" aria-labelledby="plugin-heading"><div class="hd"><b id="plugin-heading">插件</b><div class="sp"></div><button class="sm" id="close-plugins" type="button">关闭</button></div><div class="bd">
+  <div class="rowBtns"><label id="import-plugin" class="file-picker primary" title="导入插件"><input id="plugin-file" type="file" aria-label="导入插件" accept=".basplugin,.zip" multiple>导入插件</label><label id="import-config" class="file-picker sm" title="导入清单"><input id="config-file" type="file" aria-label="导入清单" accept=".json">导入清单</label><button id="export-config" class="sm" type="button">导出清单</button></div>
+  <p id="plugin-status" role="status"></p><div id="catalog"></div><form id="plugin-form" hidden><div class="rowBtns"><h2 id="plugin-title"></h2><div class="sp"></div><button id="plugin-from-cue" class="sm" type="button" hidden>用所选文字</button></div><div id="plugin-fields"></div><div class="form-pair"><label class="stack">起点 / 秒 <input id="plugin-start" type="number" min="0" max="86400" step="0.001" required></label><label class="stack">种子 <input id="plugin-seed" type="number" min="0" max="4294967295" step="1" value="7" required></label></div><div class="rowBtns"><button id="run-plugin" class="primary" type="submit">生成特效</button><button id="save-settings" class="sm" type="button">保存设置</button></div></form>
+</div></dialog>
+<dialog id="project-menu" class="sheet" aria-labelledby="project-heading"><div class="hd"><b id="project-heading">项目</b><div class="sp"></div><button class="sm" id="close-project" type="button">关闭</button></div><div class="bd"><div class="rowBtns"><label id="open-project" class="file-picker outlined" title="打开项目 ZIP"><input id="project-file" type="file" aria-label="打开项目 ZIP" accept=".zip">打开项目 ZIP</label><label id="open-folder" class="file-picker outlined" title="打开项目目录"><input id="project-folder" type="file" aria-label="打开项目目录" webkitdirectory>打开项目目录</label></div><div class="project-fields"><label class="stack">视频名 <input id="title" type="text" value="未命名视频" maxlength="160"></label><label class="stack">视频 ID <input id="video-id" type="text" maxlength="120" placeholder="可选"></label><label class="stack">分 P <input id="part" type="number" min="1" max="10000" value="1"></label></div><div class="rowBtns"><button id="export-project" class="primary" type="button">导出项目 ZIP</button></div></div></dialog>
+<dialog id="source-dialog" class="sheet" aria-labelledby="source-heading"><div class="hd"><b id="source-heading">BAS 脚本</b><div class="sp"></div><button class="sm" id="close-source" type="button">关闭</button></div><div class="bd"><textarea id="bas-source" aria-label="BAS 源码" rows="12" readonly spellcheck="false"></textarea></div></dialog>
+<dialog id="uninstall" class="sheet small"><div class="hd"><b>卸载插件</b></div><form class="bd" method="dialog"><p id="uninstall-name"></p><label class="check"><input id="clear-settings" type="checkbox">同时清除设置</label><div class="rowBtns"><button value="cancel" autofocus>取消</button><button value="remove" class="danger">卸载</button></div></form></dialog>
+<dialog id="send-dialog" class="sheet" aria-labelledby="send-heading">
+  <div class="hd"><b id="send-heading">发送到 B 站</b><div class="sp"></div><button id="send-close" class="icon" type="button" aria-label="关闭" title="关闭"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+  <div class="bd">
+    <div class="send-account"><strong id="send-account">未连接发送助手</strong><a id="send-login" href="http://127.0.0.1:8767/login" target="_blank" rel="noopener noreferrer">扫码登录</a><button id="send-connect" type="button" class="sm">刷新登录状态</button></div>
+    <label id="send-key-row" class="stack" hidden>本地助手连接密钥<input id="send-key" type="password" autocomplete="off" maxlength="512" spellcheck="false"></label>
+    <section id="send-setup" aria-label="发送设置">
+      <form id="send-target-form" class="send-target">
+        <label class="stack">视频链接或 BV 号<input id="send-video" type="text" maxlength="350" autocomplete="off" spellcheck="false" required></label>
+        <label class="stack">分 P<input id="send-part" type="number" min="1" max="10000" step="1" value="1" required></label>
+        <button id="send-resolve" class="outlined sm" type="submit" disabled>核对稿件</button>
+      </form>
+      <p id="send-target" hidden></p>
+      <div class="send-footer"><span>共 <b id="send-count">0</b> 段<span id="send-gap"></span></span><button id="send-start" class="primary" type="button" disabled>开始发送</button></div>
+    </section>
+    <section id="send-run" aria-label="发送进度" hidden><progress id="send-bar" value="0" max="1"></progress><p id="send-progress" role="status"></p><ol id="send-items"></ol>
+      <div class="send-footer"><button id="send-stop" class="danger sm" type="button">停止</button><button id="send-back" class="sm" type="button">返回</button></div>
+    </section>
+    <p id="send-status" role="status"></p>
+  </div>
+</dialog>
+<script>@@JS@@</script></body></html>

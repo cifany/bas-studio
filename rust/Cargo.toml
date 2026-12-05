@@ -1,0 +1,28 @@
+[package]
+name = "bas-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Native high-performance BAS (bilibili advanced danmaku) engine"
+license = "MIT"
+
+[lib]
+name = "bas_engine"
+path = "lib.rs"
+
+[[bin]]
+name = "bas-rs"
+path = "main.rs"
+
+[[test]]
+name = "tests_ops"
+path = "tests_ops.rs"
+
+[features]
+default = ["cairo"]
+cairo = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

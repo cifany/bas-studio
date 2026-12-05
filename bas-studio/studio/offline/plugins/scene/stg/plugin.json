@@ -1,0 +1,13 @@
+{"schema":1,"id":"stg","name":"STG 曲线工坊","category":"scene","version":"1.0.0","engine":{"min":"1.0.0","maxExclusive":"2.0.0"},"entry":"entry.js","fields":[
+  {"key":"mode","label":"图案","type":"select","default":"fan","options":[["fan","错相扇射"],["spiral","菊花螺旋"],["rose","玫瑰花瓣"],["sakuya","时停重瞄"],["boomerang","回旋折返"],["laser","弧光扫射"],["cluster","子母花火"],["lissajous","利萨如"],["hypo","内摆线"],["epi","外摆线"],["phyllo","黄金角"],["cardioid","心形"],["butterfly","蝴蝶"],["lorenz","洛伦兹吸引子"]]},
+  {"key":"count","label":"采样数","type":"number","min":8,"max":240,"step":1,"default":72},
+  {"key":"budget","label":"最多对象","type":"number","min":8,"max":240,"step":1,"default":96},
+  {"key":"glyph","label":"字形","type":"select","default":"◆","options":[["◆","菱形"],["●","圆点"],["━","线段"],["❖","花菱"]]},
+  {"key":"size","label":"字号 / %","type":"number","min":0.5,"max":8,"step":0.1,"default":2.6},
+  {"key":"duration","label":"时长 / 秒","type":"number","min":1,"max":12,"step":0.1,"default":5},
+  {"key":"originX","label":"起点 X / %","type":"number","min":0,"max":100,"step":0.1,"default":50},
+  {"key":"originY","label":"起点 Y / %","type":"number","min":0,"max":100,"step":0.1,"default":20},
+  {"key":"targetX","label":"目标 X / %","type":"number","min":0,"max":100,"step":0.1,"default":50},
+  {"key":"targetY","label":"目标 Y / %","type":"number","min":0,"max":100,"step":0.1,"default":82},
+  {"key":"color","label":"颜色","type":"color","default":"#f6b8d1"}
+]}

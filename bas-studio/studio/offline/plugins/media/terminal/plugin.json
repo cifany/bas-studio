@@ -1,0 +1,8 @@
+{"schema":1,"id":"terminal","name":"终端打字机","category":"media","version":"1.0.0","engine":{"min":"1.0.0","maxExclusive":"2.0.0"},"entry":"entry.js","fields":[
+  {"key":"transcript","label":"命令样式文字（仅模拟）","type":"textarea","default":"$ neofetch","maxLength":640},
+  {"key":"speed","label":"每字秒数","type":"number","min":0.02,"max":0.25,"step":0.01,"default":0.09},
+  {"key":"hold","label":"停留 / 秒","type":"number","min":0.1,"max":9,"step":0.1,"default":2},
+  {"key":"x","label":"中心 X / %","type":"number","min":-100,"max":200,"step":0.1,"default":50},
+  {"key":"y","label":"顶部 Y / %","type":"number","min":-100,"max":200,"step":0.1,"default":27},
+  {"key":"color","label":"文字颜色","type":"color","default":"#a5e6b3"}
+]}

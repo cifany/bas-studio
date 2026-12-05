@@ -1,0 +1,25 @@
+[package]
+name = "bas-module-preset-pack"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Named preset pack for the BAS workbench module interface"
+publish = false
+
+[lib]
+name = "bas_module_preset_pack"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bas-module-preset-pack"
+path = "src/main.rs"
+
+[dependencies]
+bas-engine = { path = "../../rust", default-features = false }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

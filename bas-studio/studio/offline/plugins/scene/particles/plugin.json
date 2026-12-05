@@ -1,0 +1,19 @@
+{"schema":1,"id":"particles","name":"粒子与风场","category":"scene","version":"1.0.0","engine":{"min":"1.0.0","maxExclusive":"2.0.0"},"entry":"entry.js","fields":[
+  {"key":"theme","label":"主题","type":"select","default":"snow","options":[["snow","凛冬雪"],["sakura","落樱"],["stardust","星尘"]]},
+  {"key":"count","label":"粒子数","type":"number","min":3,"max":48,"step":1,"default":18},
+  {"key":"duration","label":"时长 / 秒","type":"number","min":1,"max":12,"step":0.1,"default":6},
+  {"key":"gravity","label":"下落速度","type":"number","min":-25,"max":45,"step":0.1,"default":14},
+  {"key":"sway","label":"摆动","type":"number","min":0,"max":30,"step":0.1,"default":5},
+  {"key":"gust","label":"开启阵风","type":"boolean","default":false},
+  {"key":"gustAt","label":"阵风时刻 / 秒","type":"number","min":0,"max":12,"step":0.1,"default":2.2},
+  {"key":"windX","label":"阵风 X","type":"number","min":-90,"max":90,"step":0.1,"default":42},
+  {"key":"windY","label":"阵风 Y","type":"number","min":-60,"max":60,"step":0.1,"default":-12},
+  {"key":"far","label":"远层自定义字形","type":"text","default":"","maxLength":24},
+  {"key":"mid","label":"中层自定义字形","type":"text","default":"","maxLength":24},
+  {"key":"near","label":"近层自定义字形","type":"text","default":"","maxLength":24},
+  {"key":"text","label":"联动字幕","type":"text","default":"","maxLength":70},
+  {"key":"x","label":"字幕 X / %","type":"number","min":-100,"max":200,"step":0.1,"default":50},
+  {"key":"y","label":"字幕 Y / %","type":"number","min":-100,"max":200,"step":0.1,"default":64},
+  {"key":"size","label":"字幕字号 / %","type":"number","min":0.5,"max":40,"step":0.1,"default":3.6},
+  {"key":"color","label":"字幕颜色","type":"color","default":"#ffe066"}
+]}

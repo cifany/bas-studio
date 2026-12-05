@@ -1,0 +1,146 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-particles",
+  "name": "粒子天气",
+  "version": "1.0.0",
+  "description": "雪、雨、樱花、落叶、气泡、彩纸、灰烬、花粉与流星雨等场景粒子。",
+  "executable": "target/release/preset-particles",
+  "panel": {
+    "title": "粒子天气",
+    "subtitle": "15 个命名预设 · 通过 bas-module/1 模块接口加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "雪",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "雨",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "樱花",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "落叶",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "气泡",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "彩纸",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "灰烬",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "花粉",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "星光",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "蒲公英",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "萤火",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "流星雨",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "光尘",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "泡泡",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "随机粒子",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

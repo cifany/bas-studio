@@ -1,0 +1,18 @@
+{"schema":1,"id":"image-gif","name":"图片 / GIF 点阵","category":"media","version":"1.0.0","engine":{"min":"1.0.0","maxExclusive":"2.0.0"},"entry":"entry.js","fields":[
+  {"key":"image","label":"本地图片或 GIF","type":"file","required":true,"accept":"image/png,image/jpeg,image/webp,image/gif"},
+  {"key":"mode","label":"点阵形式","type":"select","default":"plain","options":[["plain","实块"],["halftone","半调"],["blocks","上下半块"]]},
+  {"key":"fit","label":"图框适配","type":"select","default":"contain","options":[["contain","完整内容"],["cover","覆盖框"]]},
+  {"key":"columns","label":"网格列数","type":"number","min":4,"max":120,"step":1,"default":16},
+  {"key":"rows","label":"网格行数","type":"number","min":4,"max":68,"step":1,"default":10},
+  {"key":"width","label":"画面宽度 / %","type":"number","min":4,"max":90,"step":0.1,"default":32},
+  {"key":"x","label":"中心 X / %","type":"number","min":-100,"max":200,"step":0.1,"default":50},
+  {"key":"y","label":"中心 Y / %","type":"number","min":-100,"max":200,"step":0.1,"default":50},
+  {"key":"duration","label":"占用时长 / 秒","type":"number","min":0.1,"max":12,"step":0.1,"default":3},
+  {"key":"dx","label":"移动 X / %","type":"number","min":-100,"max":100,"step":0.1,"default":0},
+  {"key":"dy","label":"移动 Y / %","type":"number","min":-100,"max":100,"step":0.1,"default":0},
+  {"key":"cropX","label":"裁剪 X / %","type":"number","min":0,"max":99,"step":0.1,"default":0},
+  {"key":"cropY","label":"裁剪 Y / %","type":"number","min":0,"max":99,"step":0.1,"default":0},
+  {"key":"cropW","label":"裁剪宽度 / %","type":"number","min":1,"max":100,"step":0.1,"default":100},
+  {"key":"cropH","label":"裁剪高度 / %","type":"number","min":1,"max":100,"step":0.1,"default":100},
+  {"key":"sharpen","label":"锐化","type":"boolean","default":false}
+]}

@@ -1,0 +1,146 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-loop",
+  "name": "循环律动",
+  "version": "1.0.0",
+  "description": "行波、呼吸、心跳、摇摆、旋转、漂浮、抖动与彩虹等循环强调。",
+  "executable": "target/release/preset-loop",
+  "panel": {
+    "title": "循环律动",
+    "subtitle": "15 个命名预设 · 通过 bas-module/1 模块接口加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "正弦行波",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "呼吸",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "心跳",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "摇摆",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "旋转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "脉冲",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "漂浮",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "抖动",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "彩虹",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "波浪",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "轨道",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "翻转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "闪烁",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "弹簧",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "随机律动",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

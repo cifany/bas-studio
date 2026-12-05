@@ -1,0 +1,22 @@
+{
+  "protocol": "bas-module/1",
+  "modules": [
+    "fly-danmaku",
+    "preset-enter",
+    "preset-loop",
+    "preset-exit",
+    "preset-orbit",
+    "preset-flight",
+    "preset-trail",
+    "preset-spring",
+    "preset-vertical",
+    "preset-arc",
+    "preset-scatter",
+    "preset-outline",
+    "preset-halo",
+    "preset-spark",
+    "preset-particles",
+    "preset-ripple",
+    "preset-transition"
+  ]
+}

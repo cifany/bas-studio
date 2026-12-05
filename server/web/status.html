@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BAS 助手状态</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141218;color:#E6E0E9;
+       font:14px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+  .card{width:min(560px,92vw);background:#211F26;border-radius:24px;padding:28px 30px;
+        box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  h1{margin:0 0 6px;font-size:22px;font-weight:500}
+  .sub{color:#CAC4D0;font-size:13px;margin-bottom:18px}
+  dl{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;margin:0 0 20px}
+  dt{color:#938F99}
+  dd{margin:0}
+  a.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;
+        background:#D0BCFF;color:#381E72;text-decoration:none;font-weight:500}
+  a.ghost{background:transparent;color:#D0BCFF;border:1px solid #938F99}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  code{background:#2B2930;padding:1px 6px;border-radius:4px;font-size:12px}
+</style></head>
+<body><div class="card">
+  <h1>BAS Studio 本地助手</h1>
+  <div class="sub">扫码登录后，工具里的「一键发送」就能用了。登录态只在内存里，关掉助手就要重新扫码。</div>
+  <dl>
+    <dt>账号</dt><dd>{{WHO}}</dd>
+    <dt>模式</dt><dd>{{MODE}}</dd>
+    <dt>间隔</dt><dd>{{GAP}} 秒 / 条</dd>
+  </dl>
+  <div class="row">
+    <a class="btn" href="/login">扫码登录</a>
+    <a class="btn ghost" href="/ping">接口状态 (JSON)</a>
+  </div>
+</div></body></html>

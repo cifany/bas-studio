@@ -1,0 +1,25 @@
+[package]
+name = "bas-module-fly-danmaku"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Independent fly-danmaku module for the BAS workbench"
+publish = false
+
+[lib]
+name = "bas_module_fly_danmaku"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bas-module-fly-danmaku"
+path = "src/main.rs"
+
+[dependencies]
+bas-engine = { path = "../../rust", default-features = false }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

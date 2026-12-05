@@ -1,0 +1,22 @@
+# build artifacts
+**/target/
+__pycache__/
+*.pyc
+var/
+data/
+dist/
+*.deb
+*.zip
+*.tar.gz
+*.log
+
+# local credentials / runtime state
+*.token
+.env
+cookies.json
+cookies.env
+
+# editor/OS noise
+.DS_Store
+*.swp
+!bas-studio/studio/offline/release/示例项目.zip

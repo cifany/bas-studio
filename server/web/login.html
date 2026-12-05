@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>登录 B 站 · BAS Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141218;color:#E6E0E9;
+       font:14px/1.7 system-ui,"Noto Sans CJK SC",sans-serif}
+  .card{width:min(440px,92vw);background:#211F26;border-radius:28px;padding:24px 26px 22px;
+        box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  h1{margin:0 0 14px;font-size:19px;font-weight:500;text-align:center}
+  .tabs{display:flex;background:#2B2930;border-radius:999px;padding:4px;margin-bottom:16px}
+  .tabs button{flex:1;height:34px;border:none;border-radius:999px;background:transparent;color:#CAC4D0;
+               font:500 13px system-ui;cursor:pointer}
+  .tabs button.on{background:#4A4458;color:#E8DEF8}
+  .pane{display:none}.pane.on{display:block}
+  #qr{width:236px;height:236px;margin:0 auto;background:#fff;border-radius:16px;padding:10px;
+      display:grid;place-items:center;box-sizing:border-box}
+  #qr svg{width:100%;height:100%;display:block}
+  .msg{margin:12px 0 4px;color:#CAC4D0;min-height:22px;text-align:center;font-size:13px}
+  .msg.err{color:#F2B8B5}
+  .step{color:#938F99;font-size:12px;margin:14px 0 6px}
+  select{width:100%;height:44px;padding:0 12px;background:#2B2930;border:none;border-bottom:1px solid #938F99;
+         border-radius:4px 4px 0 0;color:#E6E0E9;font:400 14px system-ui;outline:none}
+  .row{display:flex;gap:8px;margin-top:10px}
+  a.act,button.act{display:inline-flex;align-items:center;justify-content:center;height:40px;border:none;
+       border-radius:999px;background:#4A4458;color:#E8DEF8;font:500 13px system-ui;cursor:pointer;
+       padding:0 16px;text-decoration:none;white-space:nowrap}
+  button.act.primary{background:#D0BCFF;color:#381E72}
+  button.act:disabled{opacity:.45;cursor:default}
+  .remember{display:flex;align-items:center;gap:8px;margin-top:16px;color:#CAC4D0;font-size:12.5px}
+  .remember input{width:16px;height:16px;accent-color:#D0BCFF}
+  .tip{margin-top:12px;color:#938F99;font-size:11.5px;line-height:1.6}
+  #done{margin-top:12px;color:#B9F6CA;text-align:center}
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;background:#2B2930;color:#CAC4D0;font-size:11px}
+  .tokenRow{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+  .tokenRow[hidden]{display:none}
+  .tokenRow input{flex:1;min-width:0;height:38px;padding:0 12px;background:#2B2930;border:none;
+       border-bottom:1px solid #938F99;border-radius:4px 4px 0 0;color:#E6E0E9;font:400 13px system-ui;outline:none}
+  .tokenRow button{height:38px;border:none;border-radius:999px;background:#4A4458;color:#E8DEF8;
+       font:500 12px system-ui;padding:0 14px;cursor:pointer}
+</style></head>
+<body><div class="card">
+  <h1>登录 B 站</h1>
+  <div class="tabs">
+    <button id="tabQR" class="on">扫码登录</button>
+    <button id="tabPhone">手机号登录</button>
+  </div>
+
+  <div class="tokenRow" id="tokenRow" hidden>
+    <input id="token" type="password" autocomplete="off" placeholder="连接令牌 BAS_TOKEN">
+    <button id="btnToken">应用</button>
+  </div>
+
+  <div class="pane on" id="paneQR">
+    <div id="qr"></div>
+    <div id="msgQR" class="msg">正在获取二维码…</div>
+  </div>
+
+  <div class="pane" id="panePhone">
+    <div class="tip" style="margin-top:0">
+      B 站网页版短信登录强制极验校验，而极验只认 bilibili.com 域名，本地页面过不了这一关。
+      所以这里改成：<b>在浏览器里用手机号登录 B 站，再把登录态导入助手</b>（手机号 / 密码 / 扫码都行）。
+    </div>
+    <div class="step">1. 去浏览器登录</div>
+    <a class="act" href="https://passport.bilibili.com/login" target="_blank" rel="noreferrer">打开 B 站登录页 ↗</a>
+    <div class="step">2. 回来导入这个浏览器的登录态</div>
+    <select id="prof"></select>
+    <div class="row">
+      <button class="act" id="btnRefresh">刷新列表</button>
+      <button class="act primary" id="btnImport">导入登录态</button>
+    </div>
+    <div id="msgPhone" class="msg"></div>
+  </div>
+
+  <label class="remember"><input type="checkbox" id="remember">
+    记住这台设备（下次打开自动登录）</label>
+  <div class="tip" id="rememberTip"></div>
+
+  <div id="done" hidden>已登录：<b id="who"></b> <span class="badge" id="how"></span>
+    <div style="margin-top:8px">回到 BAS Studio，点「重试连接 / 一键发送」即可。</div>
+    <button class="act" id="btnLogout" style="margin-top:10px">退出登录</button></div>
+
+  <div class="tip">登录态默认只在助手内存里；勾「记住这台设备」才会写进系统密钥环（libsecret），不落明文文件。</div>
+</div>
+
+<script src="/assets/qrcode.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var qrBox=$('#qr'), msgQR=$('#msgQR'), msgPhone=$('#msgPhone'), remember=$('#remember');
+  var key=null, timer=null, canRemember=false;
+
+  // 令牌只从 query 读一次后立刻从地址栏抹掉，之后放 sessionStorage；请求统一走
+  // X-BAS-Token 头，不把令牌放进后续 URL。
+  var _q=new URLSearchParams(location.search);
+  var TOKEN=_q.get('token')||sessionStorage.getItem('bas.token')||'';
+  if(_q.get('token')){
+    sessionStorage.setItem('bas.token',TOKEN);
+    _q.delete('token');
+    var _clean=location.pathname+(_q.toString()?'?'+_q.toString():'')+location.hash;
+    history.replaceState(null,'',_clean);
+  }
+  function api(url, opts){
+    opts=opts||{};
+    var h=Object.assign({},opts.headers||{});
+    if(TOKEN) h['X-BAS-Token']=TOKEN;
+    opts.headers=h;
+    return fetch(url,opts);
+  }
+  async function jsonOrThrow(url, opts){
+    var r=await api(url,opts);
+    var d=await r.json().catch(function(){return {}});
+    if(!r.ok||d.ok===false) throw new Error(d.error||('HTTP '+r.status));
+    return d;
+  }
+
+  function setMsg(el,t,err){ el.textContent=t; el.classList.toggle('err',!!err); }
+  function stopPoll(){ if(timer){clearInterval(timer);timer=null;} }
+
+  function showDone(user,how){
+    stopPoll();
+    $('#done').hidden=false;
+    $('#who').textContent=(user&&user.uname)||'已登录';
+    $('#how').textContent=how||'';
+  }
+
+  // ---- 初始化：记住登录是否可用 + 已登录状态 + 可选连接令牌 ----
+  async function boot(){
+    try{
+      var s=await jsonOrThrow('/api/session',{cache:'no-store'});
+      canRemember=!!s.canRemember;
+      if(!canRemember){ remember.disabled=true;
+        $('#rememberTip').textContent='当前系统没有可用的密钥环（secret-tool），只能用「仅本次登录」。'; }
+      if(s.tokenRequired && !s.tokenOk){
+        $('#tokenRow').hidden=false;
+        setMsg(msgQR,'助手启用了连接密钥，请先填入 BAS_TOKEN 再登录',1);
+        setMsg(msgPhone,'助手启用了连接密钥，请先填入 BAS_TOKEN 再读取浏览器 profile',1);
+        return;
+      }
+      if(s.user&&s.user.isLogin) showDone(s.user, s.remembered?'已记住这台设备':'仅本次登录');
+      newQR();
+    }catch(e){ setMsg(msgQR,'连不上助手：'+e.message,1); }
+  }
+  $('#btnToken').onclick=function(){
+    var v=($('#token').value||'').trim();
+    if(!v) return;
+    TOKEN=v; sessionStorage.setItem('bas.token',v);
+    location.reload();
+  };
+
+  // ---- 扫码 ----
+  async function newQR(){
+    stopPoll(); qrBox.innerHTML=''; setMsg(msgQR,'正在获取二维码…');
+    try{
+      var r=await jsonOrThrow('/api/login/qr',{cache:'no-store'});
+      key=r.key;
+      var qr=qrcode(0,'M'); qr.addData(r.url); qr.make();
+      qrBox.innerHTML=qr.createSvgTag({cellSize:6,margin:4});
+      setMsg(msgQR,'等待扫码…');
+      timer=setInterval(poll,1500);
+    }catch(e){ setMsg(msgQR,'连不上助手：'+e.message,1); }
+  }
+  async function poll(){
+    try{
+      var r=await jsonOrThrow('/api/login/poll?key='+encodeURIComponent(key)+'&remember='+(remember.checked?1:0),
+                               {cache:'no-store'});
+      if(r.state==='waiting') setMsg(msgQR,'等待扫码…');
+      else if(r.state==='scanned') setMsg(msgQR,'已扫码，请在手机上点确认');
+      else if(r.state==='expired'){ stopPoll(); setMsg(msgQR,'二维码过期了，点「刷新二维码」',1); }
+      else if(r.state==='ok'){
+        stopPoll(); qrBox.innerHTML='<div style="font-size:58px;color:#1b5e20">✓</div>';
+        setMsg(msgQR,'登录成功');
+        showDone(r.user, r.remembered?'已记住这台设备':'仅本次登录');
+      }
+    }catch(e){ setMsg(msgQR,'轮询失败：'+e.message,1); stopPoll(); }
+  }
+
+  // ---- 浏览器导入 ----
+  async function loadProfiles(){
+    var sel=$('#prof'); sel.innerHTML='<option>正在查找浏览器…</option>';
+    try{
+      var r=await jsonOrThrow('/api/browser/profiles',{cache:'no-store'});
+      var ps=(r.profiles||[]);
+      if(!ps.length){
+        sel.innerHTML='<option value="">没找到浏览器 profile</option>';
+        setMsg(msgPhone,'没找到浏览器 profile：请确认 Firefox / Chrome / Edge 已登录 B 站，'
+          +'并在运行助手的同一用户会话中打开过；root 启动的助手会自动扫描本机用户目录。',1);
+        return;
+      }
+      sel.innerHTML=ps.map(function(p){
+        return '<option value="'+p.path.replace(/"/g,'&quot;')+'">'+p.label+'</option>';
+      }).join('');
+      setMsg(msgPhone,'找到 '+ps.length+' 个浏览器 profile');
+    }catch(e){ sel.innerHTML='<option value="">读取失败</option>'; setMsg(msgPhone,'读取失败：'+e.message,1); }
+  }
+  async function doImport(){
+    var path=$('#prof').value;
+    if(!path) return setMsg(msgPhone,'没选到浏览器 profile',1);
+    $('#btnImport').disabled=true; setMsg(msgPhone,'正在读取并校验登录态…');
+    try{
+      var r=await jsonOrThrow('/api/browser/import',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({path:path, remember:remember.checked})});
+      setMsg(msgPhone,'导入成功');
+      showDone(r.user, r.remembered?'已记住这台设备':'仅本次登录');
+    }catch(e){ setMsg(msgPhone,'导入失败：'+e.message,1); $('#btnImport').disabled=false; }
+  }
+
+  function switchTab(qr){
+    $('#tabQR').classList.toggle('on',qr); $('#tabPhone').classList.toggle('on',!qr);
+    $('#paneQR').classList.toggle('on',qr); $('#panePhone').classList.toggle('on',!qr);
+    if(qr) newQR(); else { stopPoll(); loadProfiles(); }
+  }
+  $('#tabQR').onclick=function(){ switchTab(true); };
+  $('#tabPhone').onclick=function(){ switchTab(false); };
+  $('#btnRefresh').onclick=loadProfiles;
+  $('#btnImport').onclick=doImport;
+  $('#btnLogout').onclick=async function(){
+    await api('/api/login/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    location.reload();
+  };
+  boot();
+})();
+</script>
+</body></html>

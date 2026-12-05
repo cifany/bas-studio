@@ -1,0 +1,103 @@
+{
+  "protocol": "bas-module/1",
+  "id": "fly-danmaku",
+  "name": "乱飞弹幕",
+  "version": "1.0.0",
+  "description": "独立模块：确定性角度、飞行距离、持续时间与自旋。工作台只通过模块接口传入脚本和参数。",
+  "executable": "target/release/bas-module-fly-danmaku",
+  "panel": {
+    "title": "乱飞弹幕",
+    "subtitle": "通过模块接口加载 · 参数与动作由模块声明",
+    "fields": [
+      {
+        "id": "min_angle_deg",
+        "label": "最小角度",
+        "kind": "number",
+        "default": 15.0,
+        "min": 0.0,
+        "max": 360.0,
+        "step": 1.0,
+        "unit": "°",
+        "decimals": 0
+      },
+      {
+        "id": "max_angle_deg",
+        "label": "最大角度",
+        "kind": "number",
+        "default": 165.0,
+        "min": 0.0,
+        "max": 360.0,
+        "step": 1.0,
+        "unit": "°",
+        "decimals": 0
+      },
+      {
+        "id": "distance",
+        "label": "飞行距离",
+        "kind": "number",
+        "default": 320.0,
+        "min": 60.0,
+        "max": 1200.0,
+        "step": 10.0,
+        "unit": "px",
+        "decimals": 0
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1200.0,
+        "min": 200.0,
+        "max": 5000.0,
+        "step": 50.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "rotate_speed",
+        "label": "自旋速度",
+        "kind": "number",
+        "default": 90.0,
+        "min": -1440.0,
+        "max": 1440.0,
+        "step": 30.0,
+        "unit": "°/s",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "散射份数",
+        "kind": "number",
+        "default": 3.0,
+        "min": 1.0,
+        "max": 12.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "apply",
+        "label": "应用乱飞效果",
+        "kind": "primary"
+      },
+      {
+        "id": "reroll",
+        "label": "换一个方向",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

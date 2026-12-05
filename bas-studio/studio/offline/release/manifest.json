@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "id": "formula",
+      "name": "公式排版",
+      "version": "1.0.0",
+      "category": "math",
+      "path": "plugins/formula.basplugin",
+      "sha256": "72e02eebeb25736a9a3afe9129cea1c3971430c1a22083dd6e521b4ebf64ec1d"
+    },
+    {
+      "id": "function-plot",
+      "name": "函数绘图",
+      "version": "1.0.0",
+      "category": "math",
+      "path": "plugins/function-plot.basplugin",
+      "sha256": "bd11a24723c5803ad6bec8cd654a92942a92dd0221b6993dbbdeea849e310e33"
+    },
+    {
+      "id": "epicycles",
+      "name": "傅里叶本轮",
+      "version": "1.0.0",
+      "category": "math",
+      "path": "plugins/epicycles.basplugin",
+      "sha256": "9d01a3d8a207783d40f7475e8147234ffa92ca695e726c03694ad73424d48246"
+    },
+    {
+      "id": "particles",
+      "name": "粒子与风场",
+      "version": "1.0.0",
+      "category": "scene",
+      "path": "plugins/particles.basplugin",
+      "sha256": "eb8cf1db360e0975e66827725f75d3d99fc75b81dfb56e0fd9906a062a8a94bd"
+    },
+    {
+      "id": "scenes",
+      "name": "场景工坊",
+      "version": "1.0.0",
+      "category": "scene",
+      "path": "plugins/scenes.basplugin",
+      "sha256": "d6d3c9f8343adfec368272ee32fdfd917b498a6371125e25f9273539f98158bd"
+    },
+    {
+      "id": "stg",
+      "name": "STG 曲线工坊",
+      "version": "1.0.0",
+      "category": "scene",
+      "path": "plugins/stg.basplugin",
+      "sha256": "3d05d963760a281328a1fc64ac71b010d0ff96c1184977df4a7cd4a1aa6419f6"
+    },
+    {
+      "id": "image-gif",
+      "name": "图片 / GIF 点阵",
+      "version": "1.0.0",
+      "category": "media",
+      "path": "plugins/image-gif.basplugin",
+      "sha256": "ac9039dbcfe75130af84ee6f77fcbfb833213c33fb57802cece4768c19c9af71"
+    },
+    {
+      "id": "terminal",
+      "name": "终端打字机",
+      "version": "1.0.0",
+      "category": "media",
+      "path": "plugins/terminal.basplugin",
+      "sha256": "557095668a64566e62b8a836e4020083a4d487a65d1d1e735e29c5214197440f"
+    },
+    {
+      "id": "motion",
+      "name": "运动轨道",
+      "version": "1.0.0",
+      "category": "media",
+      "path": "plugins/motion.basplugin",
+      "sha256": "055098e76d064dd7de9b402828749b5dd611501d79211441d5c1a03e9efac33a"
+    },
+    {
+      "id": "subtitle-fx",
+      "name": "字幕特效",
+      "version": "1.1.0",
+      "category": "media",
+      "path": "plugins/subtitle-fx.basplugin",
+      "sha256": "782395154db0028ac1f14cb25b74b19be2086f1dc48742d6ce7d57166c688bc1"
+    }
+  ],
+  "sample": {
+    "path": "示例项目.zip",
+    "sha256": "f28044288a72cb439b70a134e81b54f7adbf963f8d34f1e2fadd7e336e708d78"
+  }
+}

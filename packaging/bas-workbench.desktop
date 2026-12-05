@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=BAS 在线工作台
+Name[en]=BAS Workbench
+Comment=Visual BAS danmaku editor with independent preset modules
+Comment[zh_CN]=带独立预设模块的 BAS 弹幕可视化工作台
+Exec=bas-workbench
+Icon=bas-workbench
+Terminal=false
+Categories=AudioVideo;
+Keywords=danmaku;bas;bilibili;subtitle;弹幕;
+StartupWMClass=bas-workbench
