@@ -5,11 +5,12 @@
 当前 GUI 已升级为**弹幕可视化剪辑工作台**：莫奈色系、4–6px 微圆角、无纯黑底；
 左侧对象列表、中央舞台、右侧检查器、底部时间轴，支持拖拽坐标、播放头、
 错位批量复制，并提供脚本代码对照。参数化乱飞是独立的 `modules/fly-danmaku` 进程模块；
-另有 **16 个预设模块、240 个命名预设**（入场、循环、退场、轨道、飞行、拖尾、弹性、
-竖排、弧形、散点、描边、光环、星火、粒子、波纹、转场），全部通过
+另有 **36 个预设模块、1040 个命名预设**：16 个经典 `preset-*` 模块（每模块 15 个，
+共 240 个，覆盖入场、循环、退场、轨道、飞行、拖尾、弹性、竖排、弧形、散点、描边、
+光环、星火、粒子、波纹、转场）和 20 个主题包（每模块 40 个，共 800 个）。全部通过
 `modules/index.json` + `module.json` 接口加载，不内嵌特效代码。
 模块开发接口与维护规范见 [`modules/README.md`](modules/README.md)，预设索引见
-[`modules/PRESETS.md`](modules/PRESETS.md)。截图见 `gui/assets/visual-editor.png`。
+[`modules/PRESETS.md`](modules/PRESETS.md)。截图见 `gui/assets/visual-editor.png` 与 `gui/assets/preset-library.png`。
 
 ## 内容
 
@@ -25,35 +26,75 @@ bas-workbench-delivery/
 ├─ rust/                           # bas-engine 源码 + demo.bas（不包含 target/）
 ├─ modules/
 │  ├─ README.md                    # 模块开发接口与维护规范
-│  ├─ PRESETS.md                   # 16 个预设模块 / 240 个命名预设索引
-│  ├─ index.json                   # 模块目录清单（17 个模块）
+│  ├─ PRESETS.md                   # 36 个预设模块 / 1040 个命名预设索引
+│  ├─ index.json                   # 模块目录清单（37 个模块，含 fly-danmaku）
+│  ├─ theme-catalog.json           # 20 个主题包的调色板 / Glyph / 风格源数据
 │  ├─ fly-danmaku/                 # 独立乱飞模块（crate + 可执行文件 + 协议）
-│  ├─ preset-pack/                 # 16 个预设模块共用的 Rust 效果引擎
-│  └─ preset-*/                    # 入场 / 循环 / 退场 / … 预设模块
+│  ├─ preset-pack/                 # 36 个预设模块共用的 Rust 效果引擎
+│  └─ preset-*/                    # 16 个经典 + 20 个主题预设模块
 ├─ server/                         # 本地助手：BV 解析、登录态、发送队列
 ├─ bas-studio/studio/offline/      # BAS Studio 主入口（浏览器页面）
 ├─ studio/                         # 旧版/参考页面
+├─ tools/                          # 预设模块生成器、协议巡检与预算复核脚本
 ├─ run.py                          # 助手启动入口
 └─ BAS-MOON-README.md              # 原仓库 README 副本
 ```
 
 不包含 `var/`（登录令牌/日志）、`data/` 和任何构建缓存；这些会在运行时重新生成。
 
-安装包：`dist/bas-workbench_0.2.0_amd64.deb`。模块分发包：
-`dist/bas-workbench-presets-0.2.0.zip`。GitHub Releases：
-<https://github.com/cifany/bas-studio/releases>。
+安装包：`dist/bas-workbench_0.3.0_amd64.deb`。预设分发包：
+`dist/bas-workbench-presets-0.3.0.zip`。GitHub Releases（v0.3.0）：
+<https://github.com/cifany/bas-studio/releases/tag/v0.3.0>。
+
+## 20 个主题包
+
+20 个主题模块与经典模块共用 `modules/preset-pack` Rust 效果引擎。每个主题模块 =
+20 个运动配方 × 2 个强度模式（标准 / ·强），动作 id 为 `p01`..`p40`。
+主题的调色板、Glyph 与风格定义在 `modules/preset-pack/src/themes.rs`（由
+`tools/gen_theme_modules.py` 根据 `modules/theme-catalog.json` 生成），运动配方在
+`modules/preset-pack/src/themed.rs`；经典生成器 `tools/gen_preset_modules.py` 会自动
+调用主题生成器。
+预设引擎新增 `scale` / `rotateX` / `rotateY` 关键帧输出支持；协议仍为 `bas-module/1`，
+每模块仍只有 5 个数字字段，动作由模块清单声明，宿主不硬编码业务参数。
+
+| 模块 | 主题 | 预设 |
+| --- | --- | ---: |
+| `preset-cyber` | 赛博霓虹 | 40 |
+| `preset-glitch` | 故障信号 | 40 |
+| `preset-matrix` | 数据矩阵 | 40 |
+| `preset-hologram` | 全息投影 | 40 |
+| `preset-neon` | 霓虹招牌 | 40 |
+| `preset-pixel` | 像素游戏 | 40 |
+| `preset-vaporwave` | 蒸汽波 | 40 |
+| `preset-ink` | 水墨国风 | 40 |
+| `preset-blossom` | 春日花信 | 40 |
+| `preset-summer` | 夏日海岸 | 40 |
+| `preset-autumn` | 秋日落叶 | 40 |
+| `preset-winter` | 冬日雪境 | 40 |
+| `preset-ocean` | 深海幻境 | 40 |
+| `preset-forest` | 森林秘境 | 40 |
+| `preset-fire` | 火焰熔岩 | 40 |
+| `preset-ice` | 冰雪极光 | 40 |
+| `preset-retro` | 复古港风 | 40 |
+| `preset-comic` | 漫画爆裂 | 40 |
+| `preset-festival` | 节日庆典 | 40 |
+| `preset-space` | 星空宇宙 | 40 |
+
+合计 20 × 40 = **800 个命名预设**。每个主题模块有独立的 `module.json`、可执行文件和
+进程生命周期，但共享同一份 `preset-pack` 二进制；宿主只按清单渲染 5 个数字字段和动作按钮。
+模块面板的动作按钮改为两列换行布局，以适配每模块 40 个动作。
 
 ## 安装（Debian / Ubuntu）
 
 ```bash
-sudo apt install ./dist/bas-workbench_0.2.0_amd64.deb
+sudo apt install ./dist/bas-workbench_0.3.0_amd64.deb
 bas-workbench
 ```
 
-安装包把 GUI、Rust 引擎示例、Python 助手、17 个模块和离线 BAS Studio 放到
+安装包把 GUI、Rust 引擎示例、Python 助手、37 个模块和离线 BAS Studio 放到
 `/opt/bas-workbench/`，并注册 `bas-workbench` 命令、桌面菜单项与图标。安装后
-`BAS_ROOT` 由启动器固定为 `/opt/bas-workbench`，模块面板应显示「已发现 17 个模块」。
-卸载：`sudo apt remove bas-workbench`。
+`BAS_ROOT` 由启动器固定为 `/opt/bas-workbench`，模块面板应显示「已发现 37 个模块」
+（36 个预设模块 + `fly-danmaku`）。卸载：`sudo apt remove bas-workbench`。
 
 ## 1. 启动
 
@@ -147,11 +188,12 @@ Rust 1.100.1。GUI 为 release 构建，助手已在后台运行。
 
 说明：
 
+- 表中二进制大小、交付目录与运行占用为上一版交付实测；本版未重新测量整机性能。
 - GUI 播放上限是代码固定的 **30 FPS**，引擎本身在 1920×1080 下远高于 30 FPS，余量很大。
-- 空闲 CPU 会受窗口是否被遮挡、Niri 合成器和软件/硬件 Vulkan 影响；以上是当前机器
-  `WAYLAND_DISPLAY=wayland-1`、原生 Wayland 窗口可见时的实测值。
+- 空闲 CPU 会受窗口是否被遮挡、Niri 合成器和软件/硬件 Vulkan 影响；以上为当前机器
+  `WAYLAND_DISPLAY=wayland-1`、原生 Wayland 窗口可见时的历史实测值。
 - 启动耗时从执行 `run.sh` 到 Niri 报告「BAS 在线工作台」窗口出现，助手已预先运行；
-0.36 s 是交付包实测，1.4 s 是较早一次冷启动测量。
+  0.36 s 是此前交付包实测，1.4 s 是较早一次冷启动测量。
 
 ### 自动播放演示/基准
 
@@ -169,9 +211,13 @@ BAS_AUTOPLAY=1 DISPLAY_SERVER=1 ./run.sh
 - `tests/test_core.py`：**14/14 passed**
 - 引擎 `cargo test`：**15 unit + 12 ops passed**
 - 乱飞模块 `cargo test`：**8 passed**（轨迹、确定性、JSON 协议）
-- 预设模块 `cargo test`：**3 passed**（16 类 × 15 个预设全量编译、父子拒绝、确定性）
-- 预设协议巡检：`python3 tools/check_presets.py` → **16 模块 / 240 动作 / 0 失败**
-- 预设 BAS 预算（bas-core）：最大 26 对象 / 9,145 字节 / 3.9 秒，远低于现代档 512 / 108KB / 13s
+- 预设模块 `cargo test --release`：**5 passed**（16 个经典模块 × 15 + 20 个主题模块 × 40
+  全量编译、父子拒绝、确定性）
+- 预设协议巡检：`python3 tools/check_presets.py` → **36 模块 / 1040 动作 / 0 失败**
+- 默认档预设 BAS 预算（bas-core）：最坏 **26 对象 / 37,145 字节 / 3,900 ms**，
+  低于现代档 512 / 108KB / 13s
+- 压力档（`count=24`、`intensity=2`、`duration=8000`、`stagger=400`）：
+  **1040 动作 / 0 失败**，最坏 **49 对象 / 99,706 字节 / 11,760 ms**
 - GUI 导出 1920×1080 与 `bas-rs render` 同帧对比 MAE≈0.0016
 - 浏览器 profile：Firefox / Edge 均被扫描；Firefox 导入后 `/api/session` 返回 `isLogin:true`
 

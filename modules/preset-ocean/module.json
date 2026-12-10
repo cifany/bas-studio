@@ -1,0 +1,271 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-ocean",
+  "name": "深海幻境",
+  "version": "1.0.0",
+  "description": "幽蓝水层里青绿浮游光缓缓上升，紫色礁影被波纹揉碎，白色气泡拖出细长尾迹。",
+  "executable": "target/release/preset-ocean",
+  "panel": {
+    "title": "深海幻境",
+    "subtitle": "40 个命名预设 · 20 配方 × 标准/强化 · 通过 bas-module/1 加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "深海脉冲",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "深海螺旋",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "深海爆裂",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "深海雨落",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "深海环绕",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "深海镜像",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "深海波涌",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "深海扫描",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "深海编织",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "深海星散",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "深海潮汐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "深海翻转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "深海穿梭",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "深海呼吸",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "深海追逐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p16",
+        "label": "深海绽放",
+        "kind": "secondary"
+      },
+      {
+        "id": "p17",
+        "label": "深海折叠",
+        "kind": "secondary"
+      },
+      {
+        "id": "p18",
+        "label": "深海漂流",
+        "kind": "secondary"
+      },
+      {
+        "id": "p19",
+        "label": "深海矩阵",
+        "kind": "secondary"
+      },
+      {
+        "id": "p20",
+        "label": "深海随机",
+        "kind": "secondary"
+      },
+      {
+        "id": "p21",
+        "label": "深海脉冲·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p22",
+        "label": "深海螺旋·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p23",
+        "label": "深海爆裂·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p24",
+        "label": "深海雨落·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p25",
+        "label": "深海环绕·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p26",
+        "label": "深海镜像·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p27",
+        "label": "深海波涌·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p28",
+        "label": "深海扫描·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p29",
+        "label": "深海编织·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p30",
+        "label": "深海星散·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p31",
+        "label": "深海潮汐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p32",
+        "label": "深海翻转·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p33",
+        "label": "深海穿梭·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p34",
+        "label": "深海呼吸·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p35",
+        "label": "深海追逐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p36",
+        "label": "深海绽放·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p37",
+        "label": "深海折叠·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p38",
+        "label": "深海漂流·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p39",
+        "label": "深海矩阵·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p40",
+        "label": "深海随机·强",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

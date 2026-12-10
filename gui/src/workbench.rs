@@ -62,6 +62,7 @@ struct ModulePanel {
     controls: Vec<ModuleControl>,
     values: HashMap<String, f64>,
     error: Option<String>,
+    collapsed: bool,
 }
 
 fn resolve_from_root(typed: &str) -> PathBuf {
@@ -223,6 +224,9 @@ fn build_module_panels(host: &ModuleHost, cx: &mut Context<Workbench>) -> Vec<Mo
             });
         }
         panels.push(ModulePanel {
+            // Dense packs (dozens of actions) start collapsed so the module
+            // list stays navigable; the small reference module stays open.
+            collapsed: module.manifest.panel.actions.len() > 2,
             manifest: module.manifest.clone(),
             controls,
             values,
@@ -2181,6 +2185,13 @@ impl Workbench {
     fn render_module_panel(&self, panel_index: usize, cx: &mut Context<Self>) -> Div {
         let panel = &self.module_panels[panel_index];
         let manifest = &panel.manifest;
+        let collapsed = panel.collapsed;
+        let action_count = manifest.panel.actions.len();
+        let toggle_label = if collapsed {
+            format!("展开 · {action_count} 动作")
+        } else {
+            "收起".to_string()
+        };
         let mut card = self
             .card()
             .child(
@@ -2191,6 +2202,18 @@ impl Workbench {
                     .child(self.section_title(&manifest.panel.title))
                     .child(self.badge("独立模块", opaque(PRIMARY_FG), opaque(PRIMARY)))
                     .child(div().flex_1())
+                    .child(
+                        Button::new(format!("module-toggle-{}", manifest.id))
+                            .label(toggle_label)
+                            .ghost()
+                            .compact()
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                if let Some(panel) = this.module_panels.get_mut(panel_index) {
+                                    panel.collapsed = !panel.collapsed;
+                                    cx.notify();
+                                }
+                            })),
+                    )
                     .child(
                         div()
                             .text_xs()
@@ -2210,6 +2233,17 @@ impl Workbench {
                     .text_xs()
                     .text_color(opaque(TEXT_MUTED))
                     .child(manifest.panel.subtitle.clone()),
+            );
+        }
+        if collapsed {
+            return card.child(
+                div()
+                    .text_xs()
+                    .text_color(opaque(TEXT_FAINT))
+                    .child(format!(
+                        "{} 个动作已收起 · 点击标题右侧「展开」查看全部预设",
+                        action_count
+                    )),
             );
         }
         for control in &panel.controls {
@@ -2238,6 +2272,9 @@ impl Workbench {
                     .child(error.clone()),
             );
         }
+        // Preset packs can declare dozens of actions. A two-column wrap keeps
+        // the generic module panel usable without hardcoding any module ids.
+        let mut action_grid = div().w_full().h_flex().flex_wrap().gap_1();
         for action in module_actions(&manifest.panel) {
             let action_id = action.id.clone();
             let primary = action.kind == "primary";
@@ -2252,10 +2289,15 @@ impl Workbench {
             } else {
                 button.ghost()
             };
-            card = card.child(button.on_click(cx.listener(move |this, _, window, cx| {
-                this.run_module_action(panel_index, &action_id, window, cx)
-            })));
+            action_grid = action_grid.child(
+                div().w(px(132.0)).child(button.on_click(cx.listener(
+                    move |this, _, window, cx| {
+                        this.run_module_action(panel_index, &action_id, window, cx)
+                    },
+                ))),
+            );
         }
+        card = card.child(action_grid);
         card.child(
             div()
                 .text_xs()

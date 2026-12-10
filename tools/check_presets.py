@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -24,7 +25,29 @@ then set title {} 2000ms
 """
 
 
+SAMPLE_LONG = """def text title {
+  content = "月色真美风起云涌星河入梦天地无垠万象生辉"
+  fontSize = 6%
+  x = 50%
+  y = 55%
+  anchorX = 0.5
+  anchorY = 0.5
+  color = 0xffe6a8
+  duration = 4s
+}
+set title { alpha = 1 } 400ms
+then set title {} 2000ms
+"""
+
+
 def main() -> int:
+    profile = os.environ.get("PRESET_PROFILE", "default")
+    if profile == "stress":
+        params = {"intensity": 2.0, "duration_ms": 8000.0, "stagger_ms": 400.0, "count": 24.0, "seed": 9999.0}
+        report_name = "preset-stress.json"
+    else:
+        params = {"intensity": 1.0, "duration_ms": 1500.0, "stagger_ms": 60.0, "count": 6.0, "seed": 2026.0}
+        report_name = "preset-check.json"
     index = json.loads((MODULES / "index.json").read_text(encoding="utf-8"))
     rows = []
     failures = []
@@ -39,11 +62,11 @@ def main() -> int:
             "method": "invoke",
             "action": actions[0],
             "context": {
-                "script": SAMPLE,
+                "script": SAMPLE_LONG if profile == "stress" else SAMPLE,
                 "selected": "title",
                 "stage_w": 960.0,
                 "stage_h": 540.0,
-                "params": {"intensity": 1.0, "duration_ms": 1500.0, "stagger_ms": 60.0, "count": 6.0, "seed": 2026.0},
+                "params": params,
             },
         }
         # describe first
@@ -73,10 +96,10 @@ def main() -> int:
                 continue
             script = response["script"]
             rows.append((module_id, action, response.get("status", ""), len(script.encode("utf-8")), script))
-    report = {"modules": len({r[0] for r in rows}), "actions": len(rows), "failures": failures, "rows": rows}
+    report = {"profile": profile, "modules": len({r[0] for r in rows}), "actions": len(rows), "failures": failures, "rows": rows}
     (ROOT / "var").mkdir(exist_ok=True)
-    (ROOT / "var" / "preset-check.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"modules": report["modules"], "actions": report["actions"], "failures": failures[:10]}, ensure_ascii=False, indent=2))
+    (ROOT / "var" / report_name).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"profile": profile, "modules": report["modules"], "actions": report["actions"], "failures": failures[:10]}, ensure_ascii=False, indent=2))
     return 1 if failures else 0
 
 

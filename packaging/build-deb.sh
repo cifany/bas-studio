@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-VERSION="${VERSION:-0.2.0}"
+VERSION="${VERSION:-0.3.0}"
 ARCH="${ARCH:-$(dpkg --print-architecture)}"
 OUT_DIR="${OUT_DIR:-$ROOT_DIR/dist}"
 DEB_FILE="$OUT_DIR/bas-workbench_${VERSION}_${ARCH}.deb"
@@ -26,11 +26,13 @@ presets = 0
 for name in index['modules']:
     manifest = json.loads((root / 'modules' / name / 'module.json').read_text())
     if name != 'fly-danmaku':
-        assert len(manifest['panel']['actions']) == 15, (name, len(manifest['panel']['actions']))
-        presets += len(manifest['panel']['actions'])
+        count = len(manifest['panel']['actions'])
+        assert count in (15, 40), (name, count)
+        presets += count
     assert (root / 'modules' / name / manifest['executable']).is_file(), name
-assert len(index['modules']) == 17, len(index['modules'])
-assert presets == 240, presets
+assert len(index['modules']) == 37, len(index['modules'])
+assert len(set(index['modules'])) == 37, index['modules']
+assert presets == 1040, presets
 print(f"verified {len(index['modules'])} modules, {presets} preset actions")
 PY
 

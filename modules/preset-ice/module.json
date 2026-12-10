@@ -1,0 +1,271 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-ice",
+  "name": "冰雪极光",
+  "version": "1.0.0",
+  "description": "翠绿极光在冰晶穹顶铺开，紫蓝光帘被冷白星屑穿透，细碎霜纹沿地面急速蔓延。",
+  "executable": "target/release/preset-ice",
+  "panel": {
+    "title": "冰雪极光",
+    "subtitle": "40 个命名预设 · 20 配方 × 标准/强化 · 通过 bas-module/1 加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "冰极脉冲",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "冰极螺旋",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "冰极爆裂",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "冰极雨落",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "冰极环绕",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "冰极镜像",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "冰极波涌",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "冰极扫描",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "冰极编织",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "冰极星散",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "冰极潮汐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "冰极翻转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "冰极穿梭",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "冰极呼吸",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "冰极追逐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p16",
+        "label": "冰极绽放",
+        "kind": "secondary"
+      },
+      {
+        "id": "p17",
+        "label": "冰极折叠",
+        "kind": "secondary"
+      },
+      {
+        "id": "p18",
+        "label": "冰极漂流",
+        "kind": "secondary"
+      },
+      {
+        "id": "p19",
+        "label": "冰极矩阵",
+        "kind": "secondary"
+      },
+      {
+        "id": "p20",
+        "label": "冰极随机",
+        "kind": "secondary"
+      },
+      {
+        "id": "p21",
+        "label": "冰极脉冲·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p22",
+        "label": "冰极螺旋·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p23",
+        "label": "冰极爆裂·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p24",
+        "label": "冰极雨落·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p25",
+        "label": "冰极环绕·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p26",
+        "label": "冰极镜像·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p27",
+        "label": "冰极波涌·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p28",
+        "label": "冰极扫描·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p29",
+        "label": "冰极编织·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p30",
+        "label": "冰极星散·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p31",
+        "label": "冰极潮汐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p32",
+        "label": "冰极翻转·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p33",
+        "label": "冰极穿梭·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p34",
+        "label": "冰极呼吸·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p35",
+        "label": "冰极追逐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p36",
+        "label": "冰极绽放·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p37",
+        "label": "冰极折叠·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p38",
+        "label": "冰极漂流·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p39",
+        "label": "冰极矩阵·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p40",
+        "label": "冰极随机·强",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

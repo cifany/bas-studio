@@ -62,3 +62,31 @@ fn deterministic_for_same_seed() {
         bas_engine::serialize::to_source(&two.script)
     );
 }
+
+#[test]
+fn all_twenty_themes_cover_forty_variants() {
+    for theme in bas_module_preset_pack::effects::themes::THEMES {
+        for variant in 1..=40 {
+            run(theme.id, variant);
+        }
+    }
+}
+
+#[test]
+fn themed_presets_are_deterministic_and_parent_safe() {
+    let one = apply("cyber", 40, Parser::parse(SAMPLE).unwrap(), "title", 960.0, 540.0, Params::default()).unwrap();
+    let two = apply("cyber", 40, Parser::parse(SAMPLE).unwrap(), "title", 960.0, 540.0, Params::default()).unwrap();
+    assert_eq!(
+        bas_engine::serialize::to_source(&one.script),
+        bas_engine::serialize::to_source(&two.script)
+    );
+    let script = Parser::parse(
+        r#"def text p { content = "父" fontSize = 5% x = 50% y = 50% }
+def text c { content = "子" fontSize = 5% x = 0% y = 0% parent = "p" }
+set p {} 1s
+set c {} 1s
+"#,
+    )
+    .unwrap();
+    assert!(apply("ink", 1, script, "c", 960.0, 540.0, Params::default()).is_err());
+}

@@ -17,6 +17,26 @@
     "preset-spark",
     "preset-particles",
     "preset-ripple",
-    "preset-transition"
+    "preset-transition",
+    "preset-cyber",
+    "preset-glitch",
+    "preset-matrix",
+    "preset-hologram",
+    "preset-neon",
+    "preset-pixel",
+    "preset-vaporwave",
+    "preset-ink",
+    "preset-blossom",
+    "preset-summer",
+    "preset-autumn",
+    "preset-winter",
+    "preset-ocean",
+    "preset-forest",
+    "preset-fire",
+    "preset-ice",
+    "preset-retro",
+    "preset-comic",
+    "preset-festival",
+    "preset-space"
   ]
 }

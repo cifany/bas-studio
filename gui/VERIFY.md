@@ -1,7 +1,10 @@
 # 验收记录
 
-日期：2026-12-06（Asia/Shanghai）
+日期：2026-12-06（0.2.0 记录，Asia/Shanghai）；2026-12-10（v0.3.0 复验，Asia/Shanghai，见第 9 节）
 环境：Debian 13 / x86_64 / Rust 1.100.1 / Xvfb 21.1 / Mesa lavapipe / Cairo 1.18 / Pango 1.56
+
+> 说明：第 1–8.1 节为历史验收记录，保留原始数字（含早期 `1 模块` 与 0.2.0 的
+> 17 个模块）；0.3.0 当前数据见第 9 节。
 
 ## 1. 引擎测试
 
@@ -167,12 +170,12 @@ Chromium v10 解密成功；该 Edge 会话本身已过期，B 站返回未登�
   **705.83 FPS**，parse 0.056 ms / compile 0.043 ms / sample 0.024 ms。
 - release 二进制 61,513,512 bytes（约 59 MiB）；模块二进制 543,176 bytes。
 
-## 8. 结论
+## 8. 结论（0.2.0）
 
 - 五类证据齐备：编译成功、窗口截图、同引擎像素比对、助手端到端（DRY）发送、浏览器登录态导入。
 - 真实发送未在本次验收中触发（需要用户 B 站登录态与目标 BV），GUI 对实发做了二次确认。
 
-## 8. 240 个预设模块复验（2026-12-06）
+## 8.1 0.2.0：240 个命名预设复验（2026-12-06）
 
 ```bash
 cd modules/preset-pack && cargo test --locked      # 3 passed
@@ -188,3 +191,36 @@ cd gui && ./run.sh screenshot /tmp/preset-panel.png
   `已应用预设 · 入场动画 · 淡入`，对象存活时长从 6.00s 变为 1.85s，关键帧 16。
 - 预览在 0.825s 显示淡入中的标题；模块返回的 BAS 通过 `Parser`、`load_str` 和
   现代档预算复核。
+
+## 9. v0.3.0 复验（2026-12-10）
+
+0.3.0 在保留上述 0.2.0 记录的基础上，新增 20 个主题包并重新跑预设引擎、协议和预算巡检。
+
+```text
+$ cd modules/preset-pack && cargo test --release
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+$ cd ../.. && python3 tools/check_presets.py
+{"profile": "default", "modules": 36, "actions": 1040, "failures": []}
+
+$ node tools/check_presets.js
+{"actions": 1040, "worst": {"objects": 26, "bytes": 37145, "durationMs": 3900}, "failures": []}
+
+$ PRESET_PROFILE=stress python3 tools/check_presets.py
+{"profile": "stress", "modules": 36, "actions": 1040, "failures": []}
+
+$ node tools/check_presets.js var/preset-stress.json
+{"actions": 1040, "worst": {"objects": 49, "bytes": 99706, "durationMs": 11760}, "failures": []}
+```
+
+- 预设总量：16 个经典模块 × 15 = 240，20 个主题模块 × 40 = 800，合计 **36 个模块 /
+  1040 个命名预设**。
+- 压力参数：`count=24`、`intensity=2`、`duration=8000`、`stagger=400`；1040 个动作
+  全部返回成功，bas-core 最坏 49 对象 / 99,706 字节 / 11,760 ms。
+- 默认档最坏 26 对象 / 37,145 字节 / 3,900 ms，低于现代档 512 / 108KB / 13s。
+- 模块面板：`就绪 · 已发现 37 个模块`（36 个预设模块 + `fly-danmaku`）；每模块 40 个
+  动作时按钮按两列换行布局显示。
+- 主题模块共享 `modules/preset-pack` Rust 引擎；`src/themes.rs` 定义 20 个主题的
+  调色板 / Glyph / 风格，`src/themed.rs` 定义 20 个运动配方（每个配方含标准与 `·强`）。
+- 预设引擎输出 `scale` / `rotateX` / `rotateY` 关键帧；协议仍为 `bas-module/1`，
+  5 个数字字段和清单动作声明不变。

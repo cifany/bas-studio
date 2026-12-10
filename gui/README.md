@@ -6,7 +6,8 @@
 
 当前版本是面向弹幕的**视频剪辑器式工作台**：左侧对象列表、中央 16:9 预览舞台、右侧检查器、
 底部时间轴；支持点击选中、拖拽改写起点坐标、播放头拖拽、错位批量复制，以及通过
-独立进程模块加载的参数化乱飞轨迹和 **240 个命名预设**（16 个 `preset-*` 模块）。
+独立进程模块加载的参数化乱飞轨迹和 **1040 个命名预设**（36 个 `preset-*` 模块：
+16 个经典模块 × 15 + 20 个主题模块 × 40）。
 
 ![可视化剪辑](assets/visual-editor.png)
 
@@ -15,6 +16,8 @@
 ![独立乱飞模块](assets/module-fly-demo.png)
 
 ![预设模块面板](assets/preset-module-demo.png)
+
+![主题预设库](assets/preset-library.png)
 
 > 截图来自实际 Xvfb 窗口，不是设计稿；预览是 `bas-engine` 实时 Cairo/Pango 渲染。
 > 莫奈色系、4–6px 微圆角、无纯黑底、无 emoji 图标。完整色板见 `MONET-DESIGN.md`。
@@ -34,9 +37,9 @@
 | 预览舞台 | 960×540 Cairo/Pango 实时帧、16:9、点击命中选中、选中框、拖拽回写坐标 |
 | 对象列表 | 全部弹幕对象、类型、内容摘要、生命周期、点击切换选中 |
 | 检查器 | 内容、字号、颜色、X/Y 坐标；复制、错位批量复制 |
-| 模块面板 | 启动时发现 `modules/index.json`，按模块清单声明动态渲染数字字段与动作；当前 17 个模块 |
+| 模块面板 | 启动时发现 `modules/index.json`，按模块清单声明动态渲染数字字段与动作；当前 37 个模块；动作按钮两列换行，适配每模块 40 个动作 |
 | 乱飞参数 | 由 `fly-danmaku` 模块声明：最小/最大角度、距离、持续时间、自旋速度、散射份数、随机种子、换方向 |
-| 预设模块 | 16 个 `preset-*` 模块，每模块 15 个命名动作；共享 `preset-pack` Rust 效果引擎，共 240 个预设 |
+| 预设模块 | 36 个 `preset-*` 模块：16 个经典模块每模块 15 个、20 个主题模块每模块 40 个；共享 `preset-pack` Rust 效果引擎，共 1040 个预设 |
 | 时间轴 | 播放/暂停（Space）、红色播放头拖拽、全部 Clip、点击 Clip 选中 |
 | 脚本对照 | 可视化操作实时回写 BAS 源码；可直接编辑并重新解析 |
 | 校验 | 对象/字节/段/关键帧/时长徽章，Modern 512/108KB/13s 预算 |
@@ -135,10 +138,10 @@ cargo build --release --locked   # 独立模块，产物 530 KB 左右
 cargo test --locked              # 8 项模块测试：轨迹、确定性、协议
 
 cd ../preset-pack
-cargo build --release --locked   # 预设共享引擎
-cargo test --locked              # 16 类 × 15 个预设全量编译
+cargo build --release --locked   # 36 个预设模块共享引擎
+cargo test --release             # 5 passed：经典 16 × 15 + 主题 20 × 40 全量编译
 cd ../..
-python3 tools/gen_preset_modules.py   # 生成 16 个 module.json 并复制二进制
+python3 tools/gen_preset_modules.py   # 生成 16 个经典 module.json，并自动调用主题生成器
 
 cd gui
 cargo build --release --locked   # 首次会编译整个 GPUI 依赖树，约 10–20 分钟
@@ -147,8 +150,9 @@ cd ../rust && cargo test         # 引擎 15 项单测 + 12 项 ops 集成测试
 ```
 
 产物：`gui/target/release/bas-workbench`、`modules/fly-danmaku/target/release/bas-module-fly-danmaku`
-以及 16 个 `modules/preset-*/target/release/preset-*`。安装包：
-`packaging/build-deb.sh` → `dist/bas-workbench_0.2.0_amd64.deb`。
+以及 36 个 `modules/preset-*/target/release/preset-*`。安装包：
+`packaging/build-deb.sh` → `dist/bas-workbench_0.3.0_amd64.deb`。预设分发包：
+`tools/package_presets.py` → `dist/bas-workbench-presets-0.3.0.zip`。
 
 ## 运行
 
@@ -252,7 +256,10 @@ gui/
 | `cargo build --release` | release 产物构建成功（见 `target/release/bas-workbench`） |
 | `cd ../rust && cargo test` | **15 unit + 12 ops passed; 0 failed** |
 | `cd ../modules/fly-danmaku && cargo test` | **8 passed; 0 failed** |
-| 模块加载 | 启动显示 `1 模块`；首次点击动作启动独立进程并通过 `describe` 握手 |
+| `cd ../modules/preset-pack && cargo test --release` | **5 passed; 0 failed**（16 个经典模块 × 15 + 20 个主题模块 × 40） |
+| 预设协议巡检 | `python3 tools/check_presets.py` → **36 模块 / 1040 动作 / 0 失败** |
+| 预设预算巡检 | 默认档最坏 **26 对象 / 37,145 字节 / 3,900 ms**；压力档 **49 对象 / 99,706 字节 / 11,760 ms** |
+| 模块加载 | 启动显示 `已发现 37 个模块`（36 个预设模块 + `fly-danmaku`）；首次点击动作启动独立进程并通过 `describe` 握手 |
 | 模块调用 | 点击「应用乱飞效果」生成 3 条散射，节点从 5 → 8，时间轴新增 3 个 Clip |
 | Xvfb 启动 | 1440×900 窗口正常显示，CJK/emoji/中文排版正常 |
 | 原生 Wayland | Niri 下窗口 PID 直接属于 bas-workbench（非 Xwayland），启动约 0.36 s（热）/1.4 s（首次） |
@@ -276,7 +283,8 @@ gui/
 - 文件打开使用路径输入，未接系统文件选择器。
 - 助手请求在 UI 线程同步执行（仅 loopback；B 站解析可能数百 ms），未做后台线程池。
 - 预览固定 30 FPS；如需 60 FPS 可改 `tick_playback` 的 33ms 定时。
-- 引擎能力边界继承 `rust/README.md`：easing 线性、rotateX/Y 不渲染、path 只平移等。
+- 引擎能力边界继承 `rust/README.md`：easing 线性、Cairo 预览只渲染 `rotateZ`
+  （`rotateX`/`rotateY` 仅解析和采样）、path 只平移等。
 - GUI 未实现帧序列/GIF 导出；可用 `bas-rs frames` CLI。
 - 父级子对象（如 `parent = "ring"` 的 `orbit`）的命中框已按父级矩阵级联计算；舞台拖拽只对根对象开放，子对象坐标需通过父级或脚本调整，避免把父级百分比误写成舞台百分比。
 - `fly-danmaku` v1 同样不接受 `parent` 非空对象；模块会返回明确错误，而不是生成错位的舞台百分比。

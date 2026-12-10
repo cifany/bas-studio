@@ -2,8 +2,9 @@
 
 本文是 `modules/` 下所有独立模块的维护规范，协议版本为 `bas-module/1`。
 参考实现是 [`fly-danmaku`](fly-danmaku/)，它只依赖 `bas-engine`，不链接进工作台。
-预设模块 [`preset-pack`](preset-pack/) 复用同一协议，提供 16 个模块、240 个命名动作；
-完整索引见 [`PRESETS.md`](PRESETS.md)。
+预设模块 [`preset-pack`](preset-pack/) 复用同一协议，提供 36 个模块、1040 个命名动作
+（16 个经典模块 × 15 + 20 个主题模块 × 40）；完整索引见 [`PRESETS.md`](PRESETS.md)。
+当前 0.3.0 完整交付共 37 个模块（含 `fly-danmaku`）。
 
 ## 1. 设计约束
 
@@ -40,7 +41,8 @@ modules/
 ```
 
 - `protocol` 必须等于 `bas-module/1`；
-- `modules` 是模块目录名数组，路径相对 `modules/`；
+- `modules` 是模块目录名数组，路径相对 `modules/`；完整交付包含 `fly-danmaku`、16 个
+  经典预设模块和 20 个主题模块，共 37 项；
 - 宿主拒绝绝对路径、`..`、空字符串等越界目录名；
 - 工作台启动时只读取索引和清单，不启动模块进程；首次点击动作时才懒加载可执行文件。
 
@@ -356,7 +358,8 @@ cd modules/<module-id>
 printf '{"id":1,"method":"describe"}\n' | ./target/release/<executable>
 ```
 
-6. 启动工作台，确认面板出现 `1 模块`，点击动作后状态栏出现模块返回的 `status`；
+6. 启动工作台，确认模块面板显示「已发现 37 个模块」（完整交付；新增模块开发期以
+   实际数量为准），点击动作后状态栏出现模块返回的 `status`；
 7. 检查脚本对照页能看到模块返回的新 BAS 源码；
 8. 清理调试输出，确保 stdout 只有 JSON 协议行。
 
@@ -407,49 +410,74 @@ cargo test --locked --bin bas-workbench
 |---|---|
 | `gui/src/module_host.rs` | 通用宿主：发现、懒加载、握手、invoke、超时、错误恢复 |
 | `gui/src/workbench.rs` | 按清单渲染字段/动作，应用返回脚本，不含业务参数 |
-| `modules/index.json` | 模块目录索引 |
+| `modules/index.json` | 模块目录索引（37 个模块） |
 | `modules/fly-danmaku/` | 独立乱飞模块参考实现 |
 | `modules/fly-danmaku/module.json` | 参考清单：7 个数字字段、2 个动作 |
 | `modules/fly-danmaku/src/fly.rs` | 乱飞业务纯函数 |
 | `modules/fly-danmaku/src/lib.rs` | 模块协议实现 |
-| `modules/preset-pack/` | 16 个预设模块共享的 Rust 效果引擎 |
-| `modules/preset-pack/src/effects.rs` | 入场/循环/退场/轨道/文字/光影/粒子/转场实现 |
-| `modules/PRESETS.md` | 240 个命名预设的模块/动作索引 |
-| `tools/gen_preset_modules.py` | 从目录数据生成 16 个 `module.json` 并复制二进制 |
-| `tools/check_presets.py` | 对 240 个动作做真实 JSON Lines 协议巡检 |
+| `modules/preset-pack/` | 36 个预设模块共享的 Rust 效果引擎 |
+| `modules/preset-pack/src/effects.rs` | 经典与主题共用的关键帧/效果基元（含 `scale` / `rotateX` / `rotateY`） |
+| `modules/preset-pack/src/themes.rs` | 20 个主题的调色板、Glyph、风格（由目录生成） |
+| `modules/preset-pack/src/themed.rs` | 20 个主题运动配方与 `·强` 变体 |
+| `modules/theme-catalog.json` | 20 个主题包的源目录（20 个配方 + 20 个主题） |
+| `modules/PRESETS.md` | 1040 个命名预设的模块/动作索引 |
+| `tools/gen_preset_modules.py` | 生成 16 个经典 `module.json` 并复制二进制；自动调用主题生成器 |
+| `tools/gen_theme_modules.py` | 生成 20 个主题 `module.json`、`themes.rs` 并登记索引 |
+| `tools/check_presets.py` | 对 1040 个动作做真实 JSON Lines 协议巡检 |
+| `tools/check_presets.js` | 用离线 `bas-core.js` 复核对象数/字节数/时长预算 |
 
 ## 13. 预设模块包（preset-pack）
 
-`preset-pack` 是 16 个模块共用的效果引擎。每个模块目录只保留：
+`preset-pack` 是 36 个预设模块共用的效果引擎：16 个经典模块各 15 个命名动作
+（`p01`…`p15`），20 个主题模块各 40 个命名动作（`p01`…`p40`，20 个运动配方 ×
+标准 / `·强`）。每个模块目录只保留：
 
 ```text
 modules/preset-enter/
 ├─ module.json                 # id、15 个动作、5 个数字字段
 └─ target/release/preset-enter # 由 preset-pack release 二进制复制而来
+
+modules/preset-cyber/
+├─ module.json                 # id、40 个动作、5 个数字字段
+└─ target/release/preset-cyber # 同一份 preset-pack 二进制复制
 ```
 
 模块二进制从自身可执行文件路径推导模块目录（`target/release/<id>` → `modules/<id>`），
 运行时读取同目录 `module.json` 的 `id` / `name` / `version` / `actions`，因此同一份
 二进制可以安全地服务多个模块，而 `describe` 始终返回正确的 `module_id`。
 
+主题模块的调色板、Glyph 与风格定义在 `modules/preset-pack/src/themes.rs`，由
+`tools/gen_theme_modules.py` 根据 `modules/theme-catalog.json` 生成，不要手改生成文件；
+20 个运动配方及 `·强` 变体在 `modules/preset-pack/src/themed.rs` 中实现。
+`tools/gen_preset_modules.py` 在检测到主题目录时会自动调用主题生成器，因此一次生成
+即可同时得到经典模块与主题模块，并维护 `modules/index.json`。
+
 约定：
 
-1. 每个预设模块固定 15 个动作，动作 id 为 `p01`…`p15`；`p15` 是确定性随机组合。
-2. 字段固定为 `intensity`、`duration_ms`、`stagger_ms`、`count`、`seed`，全部为数字滑杆。
-3. 预设替换选中对象的动画链；父子对象会被明确拒绝，避免把舞台百分比写进父级局部坐标。
-4. 所有输出都用 `serialize::to_source` 写回，并在模块内重新 `Parser::parse` + `load_str`
+1. 经典模块固定 15 个动作，动作 id 为 `p01`…`p15`；`p15` 是确定性随机组合。
+2. 主题模块固定 40 个动作，动作 id 为 `p01`…`p40`：`p01`…`p20` 为标准配方，
+   `p21`…`p40` 为同配方 `·强` 变体；每个主题模块有独立的主题调色板与风格。
+3. 所有预设模块字段固定为 `intensity`、`duration_ms`、`stagger_ms`、`count`、`seed`，
+   全部为数字滑杆；动作由模块清单声明，宿主不硬编码主题名或参数。
+4. 预设替换选中对象的动画链；父子对象会被明确拒绝，避免把舞台百分比写进父级局部坐标。
+5. 所有输出都用 `serialize::to_source` 写回，并在模块内重新 `Parser::parse` + `load_str`
    校验；宿主不需要理解任何预设参数。
-5. 修改预设后运行：
+6. 预设引擎新增 `scale` / `rotateX` / `rotateY` 关键帧输出；`bas-engine` 可解析和采样
+   这三个属性，Cairo 二维预览仍只渲染 `rotateZ`。
+7. 修改预设或主题目录后运行：
 
 ```bash
 cd modules/preset-pack
-cargo test --locked
+cargo test --release                   # 5 passed
 cargo build --release --locked
 cd ../..
-python3 tools/gen_preset_modules.py
-python3 tools/check_presets.py
-node tools/check_presets.js
+python3 tools/gen_preset_modules.py    # 经典 + 主题模块
+python3 tools/check_presets.py         # 36 modules / 1040 actions / 0 failures
+node tools/check_presets.js            # 默认档 worst 26 / 37145 B / 3900 ms
+PRESET_PROFILE=stress python3 tools/check_presets.py
+node tools/check_presets.js var/preset-stress.json   # 压力档 worst 49 / 99706 B / 11760 ms
 ```
 
-`tools/check_presets.py` 会把 240 个动作的真实响应写入 `var/preset-check.json`；
-`tools/check_presets.js` 用离线 `bas-core.js` 复核对象数/字节数/时长预算。
+`tools/check_presets.py` 默认档把 1040 个动作的真实响应写入 `var/preset-check.json`，
+压力档写入 `var/preset-stress.json`；`tools/check_presets.js` 用离线 `bas-core.js`
+复核对象数/字节数/时长预算。

@@ -1,3 +1,12 @@
+bas-workbench (0.3.0) stable; urgency=medium
+
+  * Add 20 themed preset modules with 800 new named presets.
+  * Reach 1040 named presets across 36 independent bas-module/1 modules.
+  * Add 3D transforms (scale, rotateX, rotateY) to the shared preset engine.
+  * Render dense module actions in a two-column wrap.
+
+ -- cifany <210111023+cifany@users.noreply.github.com>  Thu, 10 Dec 2026 13:30:00 +0800
+
 bas-workbench (0.2.0) stable; urgency=medium
 
   * Add 16 independent preset modules with 240 named presets.

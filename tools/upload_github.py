@@ -3,7 +3,7 @@
 
 Examples:
   python3 tools/upload_github.py --dry-run
-  python3 tools/upload_github.py --repo cifany/bas-studio --tag v0.2.0 \
+  python3 tools/upload_github.py --repo cifany/bas-studio --tag v0.3.0 \
       --notes RELEASE-NOTES.md --assets dist/*.deb dist/*.zip gui/assets/*.png
 """
 from __future__ import annotations
@@ -185,12 +185,12 @@ def upload_assets(repo: str, release: dict, assets: list[Path]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", default="cifany/bas-studio")
-    parser.add_argument("--tag", default="v0.2.0")
-    parser.add_argument("--title", default="BAS Workbench v0.2.0 · 240 个预设模块")
+    parser.add_argument("--tag", default="v0.3.0")
+    parser.add_argument("--title", default="BAS Workbench v0.3.0 · 1040 个预设模块")
     parser.add_argument("--notes", default="RELEASE-NOTES.md")
     parser.add_argument("--assets", nargs="*", default=[])
     parser.add_argument("--branch", default="main")
-    parser.add_argument("--commit-message", default="BAS Workbench 0.2.0: 16 preset modules, 240 named presets")
+    parser.add_argument("--commit-message", default="BAS Workbench 0.3.0: 36 preset modules, 1040 named presets")
     parser.add_argument("--skip-git", action="store_true")
     parser.add_argument("--skip-release", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -212,7 +212,7 @@ def main() -> int:
         }, ensure_ascii=False, indent=2))
         return 0
 
-    ensure_repo(args.repo, "BAS 弹幕可视化工作台 · Rust GPUI + 240 个独立预设模块")
+    ensure_repo(args.repo, "BAS 弹幕可视化工作台 · Rust GPUI + 1040 个命名预设")
     if not args.skip_git:
         push_source(args.repo, args.branch, args.commit_message, dry_run=False)
     if not args.skip_release:

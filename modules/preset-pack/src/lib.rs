@@ -237,29 +237,14 @@ fn invoke(request: &Value, manifest: &Manifest) -> Result<Value, String> {
 fn parse_variant(action: &str) -> Option<u8> {
     let digits = action.strip_prefix('p')?;
     let value = digits.parse::<u8>().ok()?;
-    (1..=15).contains(&value).then_some(value)
+    (1..=40).contains(&value).then_some(value)
 }
 
-pub fn kind_for_module(id: &str) -> Option<&'static str> {
-    Some(match id {
-        "preset-enter" => "enter",
-        "preset-loop" => "loop",
-        "preset-exit" => "exit",
-        "preset-orbit" => "orbit",
-        "preset-flight" => "flight",
-        "preset-trail" => "trail",
-        "preset-spring" => "spring",
-        "preset-vertical" => "vertical",
-        "preset-arc" => "arc",
-        "preset-scatter" => "scatter",
-        "preset-outline" => "outline",
-        "preset-halo" => "halo",
-        "preset-spark" => "spark",
-        "preset-particles" => "particles",
-        "preset-ripple" => "ripple",
-        "preset-transition" => "transition",
-        _ => return None,
-    })
+/// Every preset module is named `preset-<kind>`; the suffix is the effect
+/// family implemented by this shared engine. New themed packs need no host or
+/// protocol change: add a module directory and a matching theme entry.
+pub fn kind_for_module(id: &str) -> Option<&str> {
+    id.strip_prefix("preset-").filter(|kind| !kind.is_empty())
 }
 
 fn number(object: &Value, key: &str, default: f64) -> Result<f64, String> {

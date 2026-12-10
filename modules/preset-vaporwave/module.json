@@ -1,0 +1,271 @@
+{
+  "protocol": "bas-module/1",
+  "id": "preset-vaporwave",
+  "name": "蒸汽波",
+  "version": "1.0.0",
+  "description": "落日粉与湖水蓝在镜面网格上融化，紫色棕榈影缓慢漂移，白色光斑像旧录像带的尘点。",
+  "executable": "target/release/preset-vaporwave",
+  "panel": {
+    "title": "蒸汽波",
+    "subtitle": "40 个命名预设 · 20 配方 × 标准/强化 · 通过 bas-module/1 加载",
+    "fields": [
+      {
+        "id": "intensity",
+        "label": "强度",
+        "kind": "number",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05,
+        "unit": "",
+        "decimals": 2
+      },
+      {
+        "id": "duration_ms",
+        "label": "持续时间",
+        "kind": "number",
+        "default": 1500.0,
+        "min": 300.0,
+        "max": 8000.0,
+        "step": 100.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "stagger_ms",
+        "label": "错峰",
+        "kind": "number",
+        "default": 60.0,
+        "min": 0.0,
+        "max": 400.0,
+        "step": 10.0,
+        "unit": "ms",
+        "decimals": 0
+      },
+      {
+        "id": "count",
+        "label": "数量",
+        "kind": "number",
+        "default": 6.0,
+        "min": 1.0,
+        "max": 24.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      },
+      {
+        "id": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "default": 2026.0,
+        "min": 0.0,
+        "max": 9999.0,
+        "step": 1.0,
+        "unit": "",
+        "decimals": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "p01",
+        "label": "蒸汽脉冲",
+        "kind": "primary"
+      },
+      {
+        "id": "p02",
+        "label": "蒸汽螺旋",
+        "kind": "primary"
+      },
+      {
+        "id": "p03",
+        "label": "蒸汽爆裂",
+        "kind": "primary"
+      },
+      {
+        "id": "p04",
+        "label": "蒸汽雨落",
+        "kind": "secondary"
+      },
+      {
+        "id": "p05",
+        "label": "蒸汽环绕",
+        "kind": "secondary"
+      },
+      {
+        "id": "p06",
+        "label": "蒸汽镜像",
+        "kind": "secondary"
+      },
+      {
+        "id": "p07",
+        "label": "蒸汽波涌",
+        "kind": "secondary"
+      },
+      {
+        "id": "p08",
+        "label": "蒸汽扫描",
+        "kind": "secondary"
+      },
+      {
+        "id": "p09",
+        "label": "蒸汽编织",
+        "kind": "secondary"
+      },
+      {
+        "id": "p10",
+        "label": "蒸汽星散",
+        "kind": "secondary"
+      },
+      {
+        "id": "p11",
+        "label": "蒸汽潮汐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p12",
+        "label": "蒸汽翻转",
+        "kind": "secondary"
+      },
+      {
+        "id": "p13",
+        "label": "蒸汽穿梭",
+        "kind": "secondary"
+      },
+      {
+        "id": "p14",
+        "label": "蒸汽呼吸",
+        "kind": "secondary"
+      },
+      {
+        "id": "p15",
+        "label": "蒸汽追逐",
+        "kind": "secondary"
+      },
+      {
+        "id": "p16",
+        "label": "蒸汽绽放",
+        "kind": "secondary"
+      },
+      {
+        "id": "p17",
+        "label": "蒸汽折叠",
+        "kind": "secondary"
+      },
+      {
+        "id": "p18",
+        "label": "蒸汽漂流",
+        "kind": "secondary"
+      },
+      {
+        "id": "p19",
+        "label": "蒸汽矩阵",
+        "kind": "secondary"
+      },
+      {
+        "id": "p20",
+        "label": "蒸汽随机",
+        "kind": "secondary"
+      },
+      {
+        "id": "p21",
+        "label": "蒸汽脉冲·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p22",
+        "label": "蒸汽螺旋·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p23",
+        "label": "蒸汽爆裂·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p24",
+        "label": "蒸汽雨落·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p25",
+        "label": "蒸汽环绕·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p26",
+        "label": "蒸汽镜像·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p27",
+        "label": "蒸汽波涌·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p28",
+        "label": "蒸汽扫描·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p29",
+        "label": "蒸汽编织·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p30",
+        "label": "蒸汽星散·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p31",
+        "label": "蒸汽潮汐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p32",
+        "label": "蒸汽翻转·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p33",
+        "label": "蒸汽穿梭·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p34",
+        "label": "蒸汽呼吸·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p35",
+        "label": "蒸汽追逐·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p36",
+        "label": "蒸汽绽放·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p37",
+        "label": "蒸汽折叠·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p38",
+        "label": "蒸汽漂流·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p39",
+        "label": "蒸汽矩阵·强",
+        "kind": "secondary"
+      },
+      {
+        "id": "p40",
+        "label": "蒸汽随机·强",
+        "kind": "secondary"
+      }
+    ]
+  }
+}

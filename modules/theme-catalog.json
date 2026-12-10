@@ -1,0 +1,586 @@
+{
+  "recipes": [
+    {
+      "id": "pulse",
+      "label": "脉冲"
+    },
+    {
+      "id": "spiral",
+      "label": "螺旋"
+    },
+    {
+      "id": "burst",
+      "label": "爆裂"
+    },
+    {
+      "id": "rain",
+      "label": "雨落"
+    },
+    {
+      "id": "orbit",
+      "label": "环绕"
+    },
+    {
+      "id": "mirror",
+      "label": "镜像"
+    },
+    {
+      "id": "wave",
+      "label": "波涌"
+    },
+    {
+      "id": "scan",
+      "label": "扫描"
+    },
+    {
+      "id": "weave",
+      "label": "编织"
+    },
+    {
+      "id": "stardust",
+      "label": "星散"
+    },
+    {
+      "id": "tide",
+      "label": "潮汐"
+    },
+    {
+      "id": "flip3d",
+      "label": "翻转"
+    },
+    {
+      "id": "shuttle",
+      "label": "穿梭"
+    },
+    {
+      "id": "breathe",
+      "label": "呼吸"
+    },
+    {
+      "id": "chase",
+      "label": "追逐"
+    },
+    {
+      "id": "bloom",
+      "label": "绽放"
+    },
+    {
+      "id": "fold",
+      "label": "折叠"
+    },
+    {
+      "id": "drift",
+      "label": "漂流"
+    },
+    {
+      "id": "matrix",
+      "label": "矩阵"
+    },
+    {
+      "id": "random",
+      "label": "随机"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyber",
+      "name": "赛博霓虹",
+      "short": "赛博",
+      "description": "青蓝与洋红电流沿黑玻璃表面交错奔涌，白色高光切开夜色，流线在锐利转角处骤然加速。",
+      "colors": [
+        "0x00F0FF",
+        "0xFF2BD6",
+        "0x7C4DFF",
+        "0xFFFFFF",
+        "0x00FF9D"
+      ],
+      "glyphs": [
+        "◆",
+        "◇",
+        "▮",
+        "✦",
+        "⌁",
+        "·"
+      ],
+      "style": "smooth",
+      "density": 1.05,
+      "angle": 18,
+      "swirl": 1.25
+    },
+    {
+      "id": "glitch",
+      "name": "故障信号",
+      "short": "故障",
+      "description": "荧光绿与警报红在错位像素带上撕裂，蓝白噪点像坏掉的显像管，忽明忽暗地不停跳动。",
+      "colors": [
+        "0xFF003C",
+        "0x00FF66",
+        "0x00A8FF",
+        "0xFFFFFF",
+        "0xFFD400"
+      ],
+      "glyphs": [
+        "✕",
+        "▮",
+        "▯",
+        "⌁",
+        "●",
+        "·"
+      ],
+      "style": "stepped",
+      "density": 1.35,
+      "angle": -8,
+      "swirl": 0.8
+    },
+    {
+      "id": "matrix",
+      "name": "数据矩阵",
+      "short": "矩阵",
+      "description": "翠绿代码雨从深黑背景垂直坠落，白色字符在落点短暂定格，像一串正在冷却的数据脉冲。",
+      "colors": [
+        "0x00FF66",
+        "0x00C853",
+        "0x9BFF00",
+        "0xE8FFF0",
+        "0x00E5FF"
+      ],
+      "glyphs": [
+        "0",
+        "1",
+        "▮",
+        "·",
+        "◇",
+        "✕"
+      ],
+      "style": "stepped",
+      "density": 1.3,
+      "angle": 0,
+      "swirl": 0.6
+    },
+    {
+      "id": "hologram",
+      "name": "全息投影",
+      "short": "全息",
+      "description": "青紫薄膜在空气中缓慢浮动，边缘散出细密白色干涉纹，像一座尚未校准的全息雕像。",
+      "colors": [
+        "0x66FCF1",
+        "0x8A7CFF",
+        "0xFF8AE2",
+        "0xFFFFFF",
+        "0x6EC6FF"
+      ],
+      "glyphs": [
+        "◇",
+        "◎",
+        "✦",
+        "✧",
+        "○",
+        "·"
+      ],
+      "style": "float",
+      "density": 0.9,
+      "angle": -22,
+      "swirl": 1.1
+    },
+    {
+      "id": "neon",
+      "name": "霓虹招牌",
+      "short": "霓虹",
+      "description": "桃红灯管在湿润夜色里嗡嗡点亮，橙黄光晕顺弯折玻璃爬行，偶尔爆出一簇白色火花。",
+      "colors": [
+        "0xFF2E88",
+        "0xFFB000",
+        "0x00E5FF",
+        "0xFFFFFF",
+        "0x9D4DFF"
+      ],
+      "glyphs": [
+        "●",
+        "○",
+        "▮",
+        "✦",
+        "⌁",
+        "✕"
+      ],
+      "style": "overshoot",
+      "density": 1.15,
+      "angle": 12,
+      "swirl": 1.05
+    },
+    {
+      "id": "pixel",
+      "name": "像素游戏",
+      "short": "像素",
+      "description": "红黄蓝绿方块按八位机节奏逐格弹跳，白色像素星在边缘闪灭，画面拖着粗糙的扫描线。",
+      "colors": [
+        "0xFF4D6D",
+        "0xFFD166",
+        "0x4DFFB8",
+        "0x4DA9FF",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "▮",
+        "▯",
+        "●",
+        "◆",
+        "✕",
+        "·"
+      ],
+      "style": "stepped",
+      "density": 1.25,
+      "angle": 0,
+      "swirl": 0.7
+    },
+    {
+      "id": "vaporwave",
+      "name": "蒸汽波",
+      "short": "蒸汽",
+      "description": "落日粉与湖水蓝在镜面网格上融化，紫色棕榈影缓慢漂移，白色光斑像旧录像带的尘点。",
+      "colors": [
+        "0xFF71CE",
+        "0x01CDFE",
+        "0xB967FF",
+        "0xFFFB96",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "◇",
+        "○",
+        "◎",
+        "✦",
+        "·",
+        "△"
+      ],
+      "style": "float",
+      "density": 0.95,
+      "angle": -12,
+      "swirl": 1.35
+    },
+    {
+      "id": "ink",
+      "name": "水墨国风",
+      "short": "水墨",
+      "description": "浓墨在宣纸上曳出飞白，朱红印章压住回旋笔锋，灰青水痕顺着纸纤维向四周缓慢晕开。",
+      "colors": [
+        "0x5A5A5A",
+        "0xE8E2D0",
+        "0xD64541",
+        "0xFFFFFF",
+        "0x7FA6A6"
+      ],
+      "glyphs": [
+        "●",
+        "○",
+        "·",
+        "◇",
+        "✕",
+        "◎"
+      ],
+      "style": "smooth",
+      "density": 0.85,
+      "angle": 26,
+      "swirl": 1.4
+    },
+    {
+      "id": "blossom",
+      "name": "春日花信",
+      "short": "春信",
+      "description": "樱粉花瓣沿嫩绿枝条轻快弹出，鹅黄花蕊在微风里颤动，天蓝光点停在白色花影之间。",
+      "colors": [
+        "0xFF8FAB",
+        "0x8CE99A",
+        "0xFFE066",
+        "0x74C0FC",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "❋",
+        "✳",
+        "●",
+        "◇",
+        "✦",
+        "·"
+      ],
+      "style": "overshoot",
+      "density": 1.05,
+      "angle": 15,
+      "swirl": 1.2
+    },
+    {
+      "id": "summer",
+      "name": "夏日海岸",
+      "short": "夏岸",
+      "description": "海蓝浪脊卷起半透明的青绿泡沫，珊瑚橘与沙金在烈日下反光，白色水花向外层炸开。",
+      "colors": [
+        "0x00C2FF",
+        "0x00E5B0",
+        "0xFFC857",
+        "0xFF6B6B",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "●",
+        "○",
+        "✦",
+        "·",
+        "◇",
+        "▮"
+      ],
+      "style": "smooth",
+      "density": 1.1,
+      "angle": -20,
+      "swirl": 1.3
+    },
+    {
+      "id": "autumn",
+      "name": "秋日落叶",
+      "short": "秋叶",
+      "description": "琥珀与赤红叶片打着旋下坠，橄榄绿叶脉在斜阳里透光，米白尘埃贴着地面缓慢游走。",
+      "colors": [
+        "0xFFB000",
+        "0xFF6B35",
+        "0xD7263D",
+        "0x8A9A5B",
+        "0xFFF3D6"
+      ],
+      "glyphs": [
+        "◆",
+        "◇",
+        "●",
+        "✦",
+        "·",
+        "▯"
+      ],
+      "style": "float",
+      "density": 0.9,
+      "angle": 35,
+      "swirl": 1.45
+    },
+    {
+      "id": "winter",
+      "name": "冬日雪境",
+      "short": "冬雪",
+      "description": "冰蓝雪粒沿银白风带旋转，六角结晶在冷光中悬停，淡青雾层缓慢合拢又轻轻散开。",
+      "colors": [
+        "0xBFE9FF",
+        "0xFFFFFF",
+        "0x8ED6FF",
+        "0xD9E7FF",
+        "0x4A90E2"
+      ],
+      "glyphs": [
+        "✧",
+        "✦",
+        "◇",
+        "○",
+        "·",
+        "❋"
+      ],
+      "style": "float",
+      "density": 0.85,
+      "angle": -28,
+      "swirl": 1.1
+    },
+    {
+      "id": "ocean",
+      "name": "深海幻境",
+      "short": "深海",
+      "description": "幽蓝水层里青绿浮游光缓缓上升，紫色礁影被波纹揉碎，白色气泡拖出细长尾迹。",
+      "colors": [
+        "0x0E8C99",
+        "0x00E5FF",
+        "0x00FFB3",
+        "0x7B61FF",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "○",
+        "◎",
+        "●",
+        "◇",
+        "✦",
+        "·"
+      ],
+      "style": "smooth",
+      "density": 0.95,
+      "angle": -16,
+      "swirl": 1.5
+    },
+    {
+      "id": "forest",
+      "name": "森林秘境",
+      "short": "森林",
+      "description": "苔绿光点在蕨叶间缓慢呼吸，阳光金穿过层叠树冠，白色孢子沿湿润气流盘旋上升。",
+      "colors": [
+        "0x00C878",
+        "0x7CFC00",
+        "0x4E8B57",
+        "0xFFD166",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "◆",
+        "◇",
+        "●",
+        "✦",
+        "·",
+        "❋"
+      ],
+      "style": "smooth",
+      "density": 1.15,
+      "angle": 22,
+      "swirl": 1.3
+    },
+    {
+      "id": "fire",
+      "name": "火焰熔岩",
+      "short": "熔岩",
+      "description": "赤红熔岩沿黑曜石裂缝喷涌，橙黄火舌向上翻卷，白色核心骤然亮起又碎成漫天火星。",
+      "colors": [
+        "0xFF2D00",
+        "0xFF7A00",
+        "0xFFD400",
+        "0xFFFFFF",
+        "0xFF4D6D"
+      ],
+      "glyphs": [
+        "✦",
+        "✳",
+        "●",
+        "◇",
+        "·",
+        "▮"
+      ],
+      "style": "overshoot",
+      "density": 1.4,
+      "angle": 8,
+      "swirl": 1.5
+    },
+    {
+      "id": "ice",
+      "name": "冰雪极光",
+      "short": "冰极",
+      "description": "翠绿极光在冰晶穹顶铺开，紫蓝光帘被冷白星屑穿透，细碎霜纹沿地面急速蔓延。",
+      "colors": [
+        "0x00FFC6",
+        "0x4DD0FF",
+        "0x9B5CFF",
+        "0xFFFFFF",
+        "0x00B3FF"
+      ],
+      "glyphs": [
+        "✧",
+        "✦",
+        "◇",
+        "○",
+        "·",
+        "⌁"
+      ],
+      "style": "smooth",
+      "density": 1.1,
+      "angle": -35,
+      "swirl": 1.55
+    },
+    {
+      "id": "retro",
+      "name": "复古港风",
+      "short": "港风",
+      "description": "砖红霓虹映在茶色玻璃上，金字招牌随旧风扇轻晃，青绿阴影里浮起颗粒感光斑。",
+      "colors": [
+        "0xE63946",
+        "0xFFC300",
+        "0x2EC4B6",
+        "0xFFF1E0",
+        "0x8E2C7A"
+      ],
+      "glyphs": [
+        "◆",
+        "●",
+        "○",
+        "▮",
+        "✦",
+        "·"
+      ],
+      "style": "overshoot",
+      "density": 1.0,
+      "angle": -6,
+      "swirl": 1.15
+    },
+    {
+      "id": "comic",
+      "name": "漫画爆裂",
+      "short": "漫画",
+      "description": "高饱和黄红射线从画面中心炸开，粗黑描边裹住蓝色速度线，白色爆点噼啪乱跳。",
+      "colors": [
+        "0xFFD60A",
+        "0xFF3B30",
+        "0x007AFF",
+        "0xFFFFFF",
+        "0x5C5C66"
+      ],
+      "glyphs": [
+        "✕",
+        "✦",
+        "●",
+        "▮",
+        "◇",
+        "·"
+      ],
+      "style": "overshoot",
+      "density": 1.35,
+      "angle": 0,
+      "swirl": 0.9
+    },
+    {
+      "id": "festival",
+      "name": "节日庆典",
+      "short": "庆典",
+      "description": "朱红灯笼与金色纸屑在空中交错，洋红烟花炸成扇形，翠绿流苏随鼓点轻快摆动。",
+      "colors": [
+        "0xFF1F3D",
+        "0xFFC300",
+        "0xFF4FA3",
+        "0x00C896",
+        "0xFFFFFF"
+      ],
+      "glyphs": [
+        "✦",
+        "✧",
+        "●",
+        "❋",
+        "◇",
+        "·"
+      ],
+      "style": "overshoot",
+      "density": 1.3,
+      "angle": 10,
+      "swirl": 1.2
+    },
+    {
+      "id": "space",
+      "name": "星空宇宙",
+      "short": "星空",
+      "description": "靛蓝星云缓慢旋聚，青色尘埃沿引力弧线漂移，紫红光晕与金色恒星在黑暗中明灭。",
+      "colors": [
+        "0x5B6CFF",
+        "0x00D9FF",
+        "0xB26BFF",
+        "0xFFFFFF",
+        "0xFFD166"
+      ],
+      "glyphs": [
+        "✦",
+        "✧",
+        "●",
+        "·",
+        "◇",
+        "◎"
+      ],
+      "style": "float",
+      "density": 1.1,
+      "angle": 28,
+      "swirl": 1.6
+    }
+  ]
+}

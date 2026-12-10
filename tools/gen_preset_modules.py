@@ -96,6 +96,11 @@ def main() -> int:
     lines.append("")
     (MODULES / "PRESETS.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"generated {len(rows)} modules, {sum(len(labels) for _, _, labels in rows)} presets")
+    # Keep the themed packs in the same index when the catalog is present.
+    theme_generator = ROOT / "tools" / "gen_theme_modules.py"
+    if (MODULES / "theme-catalog.json").is_file() and theme_generator.is_file():
+        import subprocess, sys
+        subprocess.run([sys.executable, str(theme_generator)], check=True, cwd=ROOT)
     return 0
 
 

@@ -11,6 +11,11 @@ use bas_engine::error::{Error, Result};
 use bas_engine::serialize;
 use bas_engine::value::{Attrs, Value};
 
+#[path = "themes.rs"]
+pub mod themes;
+#[path = "themed.rs"]
+mod themed;
+
 const MIN_DURATION_MS: f64 = 300.0;
 const MAX_DURATION_MS: f64 = 8000.0;
 
@@ -74,6 +79,9 @@ struct Key {
     x: Option<f64>,
     y: Option<f64>,
     rz: Option<f64>,
+    rx: Option<f64>,
+    ry: Option<f64>,
+    scale: Option<f64>,
     alpha: Option<f64>,
     color: Option<u32>,
     font_size: Option<f64>,
@@ -95,6 +103,21 @@ impl Key {
 
     fn rz(mut self, rz: f64) -> Self {
         self.rz = Some(rz);
+        self
+    }
+
+    fn rx(mut self, rx: f64) -> Self {
+        self.rx = Some(rx);
+        self
+    }
+
+    fn ry(mut self, ry: f64) -> Self {
+        self.ry = Some(ry);
+        self
+    }
+
+    fn scale(mut self, scale: f64) -> Self {
+        self.scale = Some(scale.clamp(0.01, 12.0));
         self
     }
 
@@ -121,6 +144,9 @@ pub struct Ctx {
     base_x: f64,
     base_y: f64,
     base_rz: f64,
+    base_rx: f64,
+    base_ry: f64,
+    base_scale: f64,
     base_alpha: f64,
     base_size: f64,
     base_color: u32,
@@ -130,7 +156,10 @@ pub struct Ctx {
     stage_h: f64,
     params: Params,
     rng: SplitMix64,
+    /// End of the authored animation, used to size the object lifetime.
     focus_time: f64,
+    /// Interesting mid-animation frame shown after applying the preset.
+    preview_time: f64,
 }
 
 #[derive(Debug)]
@@ -189,6 +218,9 @@ impl Ctx {
         let base_x = coord(&def.attrs, "x", 50.0, stage_w, true)?;
         let base_y = coord(&def.attrs, "y", 50.0, stage_h, false)?;
         let base_rz = def.attrs.get_num("rotateZ").unwrap_or(0.0);
+        let base_rx = def.attrs.get_num("rotateX").unwrap_or(0.0);
+        let base_ry = def.attrs.get_num("rotateY").unwrap_or(0.0);
+        let base_scale = def.attrs.get_num("scale").unwrap_or(1.0);
         let base_alpha = visible_alpha(&script, selected, def);
         let base_size = def.attrs.get_num("fontSize").unwrap_or(3.0).clamp(0.2, 80.0);
         let base_color = def.attrs.get_color("color").unwrap_or(0xFF_FFFF);
@@ -209,6 +241,9 @@ impl Ctx {
             base_x,
             base_y,
             base_rz,
+            base_rx,
+            base_ry,
+            base_scale,
             base_alpha,
             base_size,
             base_color,
@@ -219,6 +254,7 @@ impl Ctx {
             params,
             rng: SplitMix64::new(params.seed ^ 0xA5A5_5A5A_1234_5678),
             focus_time: params.duration_ms * 0.55,
+            preview_time: params.duration_ms * 0.55,
         })
     }
 
@@ -236,6 +272,16 @@ impl Ctx {
 
     fn aspect(&self) -> f64 {
         self.stage_w / self.stage_h
+    }
+
+    /// Compress per-object stagger so a long title cannot push the returned
+    /// script past the modern 13s duration budget.
+    fn clamp_stagger_to_budget(&mut self, budget_ms: f64) {
+        let text_steps = self.text_chars().len().saturating_sub(1);
+        let count_steps = self.params.count.saturating_sub(1);
+        let steps = text_steps.max(count_steps).max(1) as f64;
+        let max_stagger = ((budget_ms - self.params.duration_ms) / steps).max(0.0);
+        self.params.stagger_ms = self.params.stagger_ms.min(max_stagger);
     }
 
     /// Replace every chain targeting the selected object.
@@ -271,6 +317,36 @@ impl Ctx {
         self.set_def(&self.id.clone(), "alpha", Value::Number(alpha.clamp(0.0, 1.0)))
     }
 
+    fn set_base_transform(&mut self, scale: f64, rx: f64, ry: f64) -> Result<()> {
+        self.set_def(
+            &self.id.clone(),
+            "scale",
+            Value::Number(scale.clamp(0.01, 12.0)),
+        )?;
+        self.set_def(
+            &self.id.clone(),
+            "rotateX",
+            Value::Number(rx.clamp(-1080.0, 1080.0)),
+        )?;
+        self.set_def(
+            &self.id.clone(),
+            "rotateY",
+            Value::Number(ry.clamp(-1080.0, 1080.0)),
+        )
+    }
+
+    fn prepare_themed(
+        &mut self,
+        x: f64,
+        y: f64,
+        rz: f64,
+        alpha: f64,
+        font: f64,
+    ) -> Result<()> {
+        self.prepare_selected(x, y, rz, alpha, font)?;
+        self.set_base_transform(self.base_scale, self.base_rx, self.base_ry)
+    }
+
     fn set_base_font(&mut self, size: f64) -> Result<()> {
         self.set_def(
             &self.id.clone(),
@@ -295,13 +371,14 @@ impl Ctx {
         let source = serialize::to_source(&self.script);
         let reparsed = bas_engine::Parser::parse(&source)?;
         bas_engine::load_str(&source, self.stage_w, self.stage_h)?;
-        let focus = self
+        let end = self
             .focus_time
             .clamp(0.0, reparsed.source_bytes as f64 + self.params.duration_ms);
+        let preview = self.preview_time.clamp(0.0, end);
         Ok(Outcome {
             script: reparsed,
             selected: self.id,
-            focus_time_ms: focus,
+            focus_time_ms: preview,
         })
     }
 
@@ -324,6 +401,15 @@ impl Ctx {
             }
             if let Some(rz) = state.rz {
                 attrs.insert("rotateZ", Value::Number(rz));
+            }
+            if let Some(rx) = state.rx {
+                attrs.insert("rotateX", Value::Number(rx));
+            }
+            if let Some(ry) = state.ry {
+                attrs.insert("rotateY", Value::Number(ry));
+            }
+            if let Some(scale) = state.scale {
+                attrs.insert("scale", Value::Number(scale.clamp(0.01, 12.0)));
             }
             if let Some(alpha) = state.alpha {
                 attrs.insert("alpha", Value::Number(alpha.clamp(0.0, 1.0)));
@@ -512,6 +598,9 @@ struct KeyState {
     x: Option<f64>,
     y: Option<f64>,
     rz: Option<f64>,
+    rx: Option<f64>,
+    ry: Option<f64>,
+    scale: Option<f64>,
     alpha: Option<f64>,
     color: Option<u32>,
     font_size: Option<f64>,
@@ -524,6 +613,9 @@ impl KeyState {
             x: first.x,
             y: first.y,
             rz: first.rz,
+            rx: first.rx,
+            ry: first.ry,
+            scale: first.scale,
             alpha: first.alpha,
             color: first.color,
             font_size: first.font_size,
@@ -539,6 +631,15 @@ impl KeyState {
         }
         if let Some(v) = key.rz {
             self.rz = Some(v);
+        }
+        if let Some(v) = key.rx {
+            self.rx = Some(v);
+        }
+        if let Some(v) = key.ry {
+            self.ry = Some(v);
+        }
+        if let Some(v) = key.scale {
+            self.scale = Some(v);
         }
         if let Some(v) = key.alpha {
             self.alpha = Some(v);
@@ -616,6 +717,11 @@ pub fn apply(
     params: Params,
 ) -> Result<Outcome> {
     let mut ctx = Ctx::new(script, selected, stage_w, stage_h, params)?;
+    ctx.clamp_stagger_to_budget(11_400.0);
+    if let Some(theme) = themes::find(kind) {
+        themed::apply_theme(&mut ctx, theme, variant)?;
+        return ctx.finish();
+    }
     match kind {
         "enter" => enter(&mut ctx, variant)?,
         "loop" => looping(&mut ctx, variant)?,

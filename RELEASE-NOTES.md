@@ -1,52 +1,102 @@
-# BAS Workbench v0.2.0 · 240 个预设模块
+# BAS Workbench v0.3.0 · 36 个预设模块、1040 个命名预设
 
 BAS 弹幕可视化工作台的模块化扩展版：保留原有 GPUI 工作台、Cairo/Pango 预览、时间轴、
-PNG 导出与本地发送助手，同时新增 **16 个独立 `bas-module/1` 预设模块、240 个命名预设**。
-全部模块通过现有「模块面板」入口加载，不修改宿主协议、不内嵌特效代码。
+PNG 导出与本地发送助手。继续提供 0.2.0 的 16 个经典预设模块（240 个命名预设），本版
+新增 20 个主题包（800 个命名预设），合计 **36 个独立 `bas-module/1` 预设模块、
+1040 个命名预设**。全部模块通过现有「模块面板」入口加载，不修改宿主协议、不内嵌特效代码。
 
 ## 安装（Debian / Ubuntu amd64）
 
 ```bash
-sudo apt install ./bas-workbench_0.2.0_amd64.deb
+sudo apt install ./dist/bas-workbench_0.3.0_amd64.deb
 bas-workbench
 ```
 
-安装包会把 GUI、Rust 引擎、Python 助手、17 个模块和离线 BAS Studio 安装到
-`/opt/bas-workbench/`，并注册应用菜单、图标和 `bas-workbench` 命令。启动后模块面板
-应显示「已发现 17 个模块」。
+安装包会把 GUI、Rust 引擎、Python 助手、37 个模块（36 个预设模块 +
+`fly-danmaku`）和离线 BAS Studio 安装到 `/opt/bas-workbench/`，并注册应用菜单、图标和
+`bas-workbench` 命令。启动后模块面板应显示「已发现 37 个模块」。
 
-## 预设一览（16 × 15 = 240）
+预设模块也可单独使用分发包：`dist/bas-workbench-presets-0.3.0.zip`。
 
-| 模块 | 名称 | 预设 |
-| --- | --- | --- |
-| `preset-enter` | 入场动画 | 淡入、四向滑入、弹入、旋转、螺旋、翻转、闪烁、逐字、星光、随机 |
-| `preset-loop` | 循环律动 | 行波、呼吸、心跳、摇摆、旋转、脉冲、漂浮、抖动、彩虹、波浪、轨道、翻转、闪烁、弹簧、随机 |
-| `preset-exit` | 退场动画 | 淡出、四向飞出、缩小、旋转、螺旋、闪烁、逐字淡出、逐字飞散、破碎、坠落、升腾、随机 |
-| `preset-orbit` | 环绕轨道 | 圆周、椭圆、螺旋、8 字、利萨如、玫瑰、摆锤、双环、卫星、行星、陀螺、扩散环、偏心、斜轨道、随机 |
-| `preset-flight` | 飞行路径 | 直线、之字、俯冲、抛物线、回旋、螺旋、弹跳、漂移、穿越、上升、下降、圆周、8 字、曲线、随机 |
-| `preset-trail` | 拖尾残影 | 彗尾、残影、蛇形、链条、幽灵、丝带、流光、拖影、双影、三影、星轨、尾迹、跟随、残像、随机 |
-| `preset-spring` | 弹性物理 | 弹簧、阻尼、回弹、重力、弹跳、摇摆、钟摆、弹性、抖动、脉冲、波浪、惯性、悬浮、落地、随机 |
-| `preset-vertical` | 竖排文字 | 居中、左右对齐、逐字、滑入、波浪、旋转、弧形、错落、双列、三列、印章、诗句、霓虹、随机 |
-| `preset-arc` | 弧形文字 | 上弧、下弧、左右弧、半圆、整圆、波浪弧、彩虹弧、拱桥、环形、扇形、螺旋弧、双弧、立体弧、随机 |
-| `preset-scatter` | 散点文字 | 散点、聚拢、爆炸、星云、蜂群、雨点、花瓣、雪花、萤火、气泡、光点、碎片、矩阵、螺旋、随机 |
-| `preset-outline` | 描边重影 | 描边、双影、三影、彩虹影、偏移影、扩散影、旋转影、渐变影、霓虹/金色/水墨/故障/立体/呼吸描边、随机 |
-| `preset-halo` | 光环霓虹 | 单环、双环、三环、脉冲、旋转、扩散、霓虹、光晕、星环、月环、彩虹环、波纹环、透镜、日冕、随机 |
-| `preset-spark` | 星火流萤 | 星火、流星、萤火、火花、星尘、极光、光雨、星爆、闪耀、闪烁、光点、星云、烟花、银河、随机 |
-| `preset-particles` | 粒子天气 | 雪、雨、樱花、落叶、气泡、彩纸、灰烬、花粉、星光、蒲公英、萤火、流星雨、光尘、泡泡、随机 |
-| `preset-ripple` | 波纹场景 | 水波、双波、三波、扩散、脉冲、同心圆、雷达、声波、地震、光波、彩虹波、涟漪、潮汐、漩涡、随机 |
-| `preset-transition` | 转场组合 | 交叉淡化、四向滑动、缩放、旋转、推拉、故障、闪白、分割、溶解、翻页、环绕、随机 |
+## 预设总量
+
+| 组成 | 模块数 | 每模块预设 | 小计 |
+| --- | ---: | ---: | ---: |
+| 经典 `preset-*` 模块 | 16 | 15 | 240 |
+| 主题包 | 20 | 40 | 800 |
+| **合计** | **36** | — | **1040** |
+
+## 主题包（20 × 40 = 800）
+
+每个主题模块 = **20 个运动配方 × 2 个强度模式（标准 / ·强）**，动作 id 为
+`p01`..`p40`；其中 `p01`..`p20` 为标准配方，`p21`..`p40` 为同配方 `·强` 变体。
+
+| 模块 | 主题 | 预设 |
+| --- | --- | ---: |
+| `preset-cyber` | 赛博霓虹 | 40 |
+| `preset-glitch` | 故障信号 | 40 |
+| `preset-matrix` | 数据矩阵 | 40 |
+| `preset-hologram` | 全息投影 | 40 |
+| `preset-neon` | 霓虹招牌 | 40 |
+| `preset-pixel` | 像素游戏 | 40 |
+| `preset-vaporwave` | 蒸汽波 | 40 |
+| `preset-ink` | 水墨国风 | 40 |
+| `preset-blossom` | 春日花信 | 40 |
+| `preset-summer` | 夏日海岸 | 40 |
+| `preset-autumn` | 秋日落叶 | 40 |
+| `preset-winter` | 冬日雪境 | 40 |
+| `preset-ocean` | 深海幻境 | 40 |
+| `preset-forest` | 森林秘境 | 40 |
+| `preset-fire` | 火焰熔岩 | 40 |
+| `preset-ice` | 冰雪极光 | 40 |
+| `preset-retro` | 复古港风 | 40 |
+| `preset-comic` | 漫画爆裂 | 40 |
+| `preset-festival` | 节日庆典 | 40 |
+| `preset-space` | 星空宇宙 | 40 |
 
 完整动作 id、字段与测试命令见 [`modules/PRESETS.md`](modules/PRESETS.md) 和
 [`modules/README.md`](modules/README.md)。
 
 ## 模块接口兼容
 
-- 协议仍为 `bas-module/1`；每个模块由 `module.json` 声明 5 个数字字段和 15 个动作。
-- 宿主仍只负责发现清单、渲染滑杆、把 `action.id` 原样传给模块进程。
-- 模块返回 `script / selected / focus_time_ms / status`；宿主重新解析、编译并同步编辑器。
-- 16 个模块复用同一份 Rust 效果引擎（`modules/preset-pack`），但每个模块目录有独立
-  `module.json`、独立可执行文件和独立进程生命周期，符合现有模块面板与懒加载方式。
+- 协议仍为 `bas-module/1`；每个预设模块由 `module.json` 声明 **5 个数字字段**和动作，
+  宿主把 `action.id` 原样传给模块进程，不硬编码业务参数。
+- 20 个主题模块共享 `modules/preset-pack` Rust 引擎；每个主题模块仍有独立
+  `module.json`、独立可执行文件和独立进程生命周期。
+- 新增 `modules/preset-pack/src/themes.rs`（20 个主题的调色板 / Glyph / 风格）和
+  `modules/preset-pack/src/themed.rs`（20 个运动配方）。
+- 主题目录源文件为 `modules/theme-catalog.json`；生成器为
+  `tools/gen_theme_modules.py`，经典生成器 `tools/gen_preset_modules.py` 会自动调用
+  主题生成器。
+- 预设引擎新增 `scale` / `rotateX` / `rotateY` 关键帧输出支持；`bas-engine` 可解析和
+  采样这三个属性，Cairo 二维预览仍只渲染 `rotateZ`。
+- GUI 模块面板的动作按钮改为两列换行布局，适配每模块 40 个动作；安装后应显示
+  「已发现 37 个模块」。
 - 预设会替换选中对象的动画链；父子对象会返回明确错误，避免局部坐标错位。
+
+## 测试数据
+
+| 项目 | 结果 |
+| --- | --- |
+| `cd modules/preset-pack && cargo test --release` | **5 passed**（16 个经典模块 × 15 + 20 个主题模块 × 40 全量编译、父子拒绝、确定性） |
+| 协议巡检 `python3 tools/check_presets.py` | **36 模块 / 1040 动作 / 0 失败** |
+| 压力巡检 `PRESET_PROFILE=stress python3 tools/check_presets.py` | **36 模块 / 1040 动作 / 0 失败**（20 字标题；`count=24`、`intensity=2`、`duration=8000`、`stagger=400`） |
+| bas-core 预算（默认档） | 最坏 **26 对象 / 37,145 字节 / 3,900 ms** |
+| bas-core 预算（压力档） | 最坏 **49 对象 / 99,706 字节 / 11,760 ms** |
+
+复现命令：
+
+```bash
+cd modules/preset-pack && cargo test --release
+cd ../.. && python3 tools/gen_preset_modules.py
+python3 tools/check_presets.py
+node tools/check_presets.js
+PRESET_PROFILE=stress python3 tools/check_presets.py
+node tools/check_presets.js var/preset-stress.json
+```
+
+协议巡检报告写入 `var/preset-check.json` 与 `var/preset-stress.json`；预算复核沿用
+离线 `bas-core.js` 的对象数 / 字节数 / 时长限制。
 
 ## 资产
 
@@ -56,6 +106,7 @@ bas-workbench
 - `module-panel.png` · 模块面板（由清单生成）
 - `module-fly-demo.png` · 乱飞模块演示
 - `preset-module-demo.png` · 预设模块面板与「入场动画 → 淡入」效果
+- `preset-library.png` · 主题预设库总览（37 个模块、节日庆典 40 个动作）
 - `script-compare.png` · 脚本代码对照
 - `fly-demo.png` · 乱飞效果
 - `export-3150.png` / `export-1214.png` · 1920×1080 导出对照
@@ -63,16 +114,5 @@ bas-workbench
 - `browser-login.png` · 浏览器登录页
 - `demo.gif` / `demo.mp4` · 播放录屏
 
-## 校验
-
-构建与测试：
-
-```bash
-cd modules/preset-pack && cargo test --locked && cargo build --release --locked
-cd ../.. && python3 tools/gen_preset_modules.py
-python3 tools/check_presets.py          # 240 actions, 0 failures
-node tools/check_presets.js             # worst 26 objects / 9145 B / 3900 ms
-cd gui && ./run.sh screenshot /tmp/preset-panel.png
-```
-
-安装包 SHA256 与模块分发包 SHA256 见 Release 页面下方的 `SHA256SUMS` 资产。
+安装包与预设分发包的 SHA256 见 Release 页面下方的 `SHA256SUMS` 资产。Release 页面
+（v0.3.0）：<https://github.com/cifany/bas-studio/releases/tag/v0.3.0>。
